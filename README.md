@@ -9,6 +9,7 @@
 
 - 주소: https://managepkm-coder.github.io/koreabts-check/
 - 저장소 Settings → Pages → Source 가 "GitHub Actions" 로 되어 있어야 합니다.
+- 지금은 검색엔진에 나오지 않도록 `index.html` 의 `<head>` 에 `<meta name="robots" content="noindex, nofollow">` 가 들어 있습니다. 정식 오픈할 때 이 줄을 지우세요.
 
 ## 섹션
 
