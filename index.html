@@ -1,0 +1,1791 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOREA BTS — 리튬인산철(LFP) 배터리 · BMS 솔루션 전문기업</title>
+<meta name="description" content="고성능 BMS부터 ESS/UPS, 산업용 모빌리티, 화재 감지 및 Re-Use 시스템까지 — 코리아비티에스가 완성하는 통합 LFP 전력 아키텍처.">
+<meta name="theme-color" content="#05080E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KOREA BTS — 리튬인산철 배터리 솔루션">
+<meta property="og:description" content="고성능 BMS · ESS/UPS · 산업용 모빌리티 · 화재 감지 · Re-Use 시스템">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230066FF'/%3E%3Cstop offset='1' stop-color='%230EA5E9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='30' height='30' rx='9' fill='url(%23g)'/%3E%3Cpath d='M17.6 6.5 9.4 17.6h6.1l-1.6 7.9 8.7-11.6h-6.3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<style>
+/* =========================================================
+   KOREA BTS — Design tokens
+   ========================================================= */
+:root{
+  --white:#FFFFFF; --gray:#F5F7FA; --line:#E5E7EB; --line-2:#EEF0F3;
+  --ink:#0D1117; --navy:#0B1622; --night:#05080E;
+  --text:#0F172A; --muted:#5B6472; --muted-2:#8A93A1;
+  --blue:#0066FF; --blue-2:#1A75FF; --cyan:#0EA5E9; --sky:#5AA9FF;
+  --r-xl:12px; --r-2xl:16px; --r-3xl:24px;
+  --font:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-en:'Inter', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --container:1240px;
+  --hdr:72px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+html[lang="zh-CN"]{
+  --font:'Pretendard Variable', Pretendard, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%}
+html.modal-open{overflow:hidden}
+body{margin:0; font-family:var(--font); font-size:16px; line-height:1.6; color:var(--text); background:#fff;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; word-break:keep-all; overflow-wrap:break-word}
+html[lang="zh-CN"] body{word-break:normal}
+img,svg{display:block; max-width:100%}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+h1,h2,h3,h4{margin:0}
+:focus-visible{outline:2px solid var(--blue); outline-offset:3px; border-radius:8px}
+[id]{scroll-margin-top:var(--hdr)}
+.defs{position:absolute; width:0; height:0; overflow:hidden}
+.sr{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.skip{position:fixed; left:16px; top:-60px; z-index:100; background:var(--blue); color:#fff; padding:10px 16px; border-radius:999px; transition:top .2s}
+.skip:focus{top:16px}
+
+.container{width:100%; max-width:var(--container); margin:0 auto; padding:0 24px}
+.en{font-family:var(--font-en)}
+.eyebrow{font-family:var(--font-en); font-size:12.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); margin:0 0 18px; display:flex; align-items:center; gap:10px}
+.eyebrow::before{content:''; width:18px; height:1px; background:currentColor; opacity:.7}
+.eyebrow.center{justify-content:center}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; height:50px; padding:0 26px; border-radius:999px; font-size:15px; font-weight:600; letter-spacing:-.005em; white-space:nowrap;
+  transition:transform .25s var(--ease), background-color .25s, color .25s, border-color .25s, box-shadow .25s}
+.btn svg{width:16px; height:16px; flex:none; transition:transform .25s var(--ease)}
+.btn:hover svg.mv-x{transform:translateX(3px)}
+.btn:hover svg.mv-y{transform:translateY(3px)}
+.btn-primary{background:var(--blue); color:#fff; box-shadow:0 10px 28px -10px rgba(0,102,255,.7)}
+.btn-primary:hover{background:var(--blue-2); transform:translateY(-1px); box-shadow:0 16px 34px -12px rgba(0,102,255,.75)}
+.btn-white{background:#fff; color:var(--ink)}
+.btn-white:hover{background:#EAF2FF; transform:translateY(-1px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.28); color:#fff}
+.btn-ghost:hover{border-color:rgba(255,255,255,.7); background:rgba(255,255,255,.06)}
+.btn-line{border:1px solid var(--line); color:var(--text); background:#fff}
+.btn-line:hover{border-color:var(--text)}
+.btn-dark{background:var(--ink); color:#fff}
+.btn-dark:hover{background:#1F2733; transform:translateY(-1px)}
+.btn-sm{height:38px; padding:0 18px; font-size:14px}
+.link-arrow{display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:15px; color:var(--text)}
+.link-arrow svg{width:16px; height:16px; transition:transform .25s var(--ease)}
+.link-arrow:hover svg{transform:translateX(3px)}
+
+/* =========================================================
+   Header
+   ========================================================= */
+.hdr{position:fixed; inset:0 0 auto 0; height:var(--hdr); z-index:60; color:#fff; border-bottom:1px solid transparent;
+  transition:background-color .35s var(--ease), color .35s var(--ease), border-color .35s}
+.hdr.solid{background:rgba(255,255,255,.86); -webkit-backdrop-filter:saturate(180%) blur(18px); backdrop-filter:saturate(180%) blur(18px); color:var(--text); border-bottom-color:rgba(229,231,235,.85)}
+.hdr-in{height:100%; display:flex; align-items:center; gap:28px}
+.logo{display:flex; align-items:center; gap:10px; font-family:var(--font-en); font-weight:800; font-size:18px; letter-spacing:-.01em; flex:none}
+.logo-mark{width:30px; height:30px; flex:none}
+.logo b{font-weight:800; color:#4D9BFF; transition:color .35s}
+.hdr.solid .logo b, .ft .logo b{color:var(--blue)}
+.ft .logo b{color:#4D9BFF}
+.gnb{display:flex; align-items:center; gap:2px; margin:0 auto}
+.gnb a{position:relative; padding:8px 14px; font-size:15px; font-weight:500; border-radius:999px; opacity:.78; transition:opacity .2s, background-color .2s}
+.gnb a:hover{opacity:1; background:rgba(255,255,255,.08)}
+.hdr.solid .gnb a:hover{background:rgba(13,17,23,.05)}
+.gnb a.on{opacity:1; font-weight:600}
+.gnb a.on::after{content:''; position:absolute; left:50%; bottom:1px; width:4px; height:4px; margin-left:-2px; border-radius:50%; background:var(--blue)}
+.hdr-r{display:flex; align-items:center; gap:14px; margin-left:auto}
+.gnb + .hdr-r{margin-left:0}
+.lang{display:flex; align-items:center; font-family:var(--font-en); font-size:12.5px; font-weight:600; letter-spacing:.06em}
+.lang button{padding:6px 5px; opacity:.45; transition:opacity .2s}
+.lang button:hover{opacity:.8}
+.lang button[aria-pressed="true"]{opacity:1}
+.lang .sep{opacity:.25; padding:0 1px}
+.hdr-cta{background:#fff; color:var(--ink)}
+.hdr-cta:hover{background:#EAF2FF}
+.hdr.solid .hdr-cta{background:var(--blue); color:#fff}
+.hdr.solid .hdr-cta:hover{background:var(--blue-2)}
+.burger{display:none; width:40px; height:40px; border-radius:999px; position:relative}
+.burger span{position:absolute; left:11px; right:11px; height:1.5px; background:currentColor; border-radius:2px; transition:transform .3s var(--ease), top .3s var(--ease)}
+.burger span:nth-child(1){top:15px} .burger span:nth-child(2){top:23px}
+.burger[aria-expanded="true"] span:nth-child(1){top:19px; transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){top:19px; transform:rotate(-45deg)}
+.mnav{position:fixed; top:var(--hdr); left:0; right:0; z-index:59; background:#fff; color:var(--text); padding:8px 24px 28px; border-bottom:1px solid var(--line);
+  box-shadow:0 24px 48px -24px rgba(2,8,23,.3); opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity .3s var(--ease), transform .3s var(--ease)}
+.mnav.open{opacity:1; transform:none; pointer-events:auto}
+.mnav a{display:flex; align-items:center; justify-content:space-between; padding:15px 2px; font-size:17px; font-weight:600; border-bottom:1px solid var(--line-2)}
+.mnav a svg{width:16px; height:16px; color:var(--muted-2)}
+.mnav-foot{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:20px}
+.mnav .lang{font-size:14px}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero{position:relative; min-height:max(740px, 100svh); display:flex; flex-direction:column; background:var(--night); color:#fff; overflow:hidden; isolation:isolate}
+.hero-bg{position:absolute; inset:0; z-index:-2;
+  background:
+    radial-gradient(55% 60% at 72% 78%, rgba(0,102,255,.30), transparent 70%),
+    radial-gradient(40% 40% at 92% 8%, rgba(14,165,233,.14), transparent 70%),
+    radial-gradient(30% 35% at 8% 18%, rgba(0,102,255,.10), transparent 70%),
+    linear-gradient(180deg, #05080E 0%, #08101C 55%, #05080E 100%)}
+.hero-bg::before{content:''; position:absolute; inset:0 0 30% 0;
+  background:repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 112px);
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 30%, #000 65%, transparent 100%); mask-image:linear-gradient(180deg, transparent 0%, #000 30%, #000 65%, transparent 100%)}
+.hero-bg::after{content:''; position:absolute; left:0; right:0; top:var(--hdr); height:1px; background:linear-gradient(90deg, transparent, rgba(90,169,255,.35), transparent)}
+.hero-scrim{position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg, rgba(5,8,14,.88) 0%, rgba(5,8,14,.55) 32%, rgba(5,8,14,0) 55%)}
+.hero-scene{position:absolute; z-index:0; top:calc(var(--hdr) + 12px); right:-1vw; bottom:84px; width:min(60vw, 1060px); display:flex; align-items:flex-end; justify-content:center; container-type:size}
+.hero-scene .stage{width:min(100cqw, calc(100cqh * var(--r, 1.2)))}
+.hero-inner{position:relative; z-index:2; flex:1; display:flex; align-items:center; padding-top:var(--hdr)}
+.hero-copy{max-width:660px; padding:40px 0 140px}
+.hero .eyebrow{color:var(--sky)}
+.hero h1{font-size:clamp(38px, 4.1vw, 62px); line-height:1.16; font-weight:800; letter-spacing:-.035em;
+  background:linear-gradient(180deg, #FFFFFF 30%, #B9CCE6 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero .lead{margin:26px 0 40px; max-width:540px; font-size:clamp(15px, 1.2vw, 18px); line-height:1.75; color:rgba(255,255,255,.66)}
+.hero-foot{position:absolute; z-index:3; left:0; right:0; bottom:0}
+.hero-foot ul{list-style:none; margin:0; padding:22px 0 28px; display:grid; grid-template-columns:repeat(4, 1fr); border-top:1px solid rgba(255,255,255,.1)}
+.hero-foot li{padding-right:16px}
+.hero-foot li + li{padding-left:22px; border-left:1px solid rgba(255,255,255,.08)}
+.hero-foot small{display:block; font-family:var(--font-en); font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.42); margin-bottom:4px}
+.hero-foot b{font-family:var(--font-en); font-size:14.5px; font-weight:600; letter-spacing:-.005em; color:rgba(255,255,255,.92)}
+.js .hero .rise{opacity:0; transform:translateY(22px); animation:rise 1s var(--ease) forwards; animation-delay:var(--d, 0s)}
+@keyframes rise{to{opacity:1; transform:none}}
+.js .hero-scene{opacity:0; animation:fadeIn 1.4s var(--ease) .25s forwards}
+@keyframes fadeIn{to{opacity:1}}
+
+/* Stage (iso scenes) */
+.stage{position:relative; aspect-ratio:var(--r, 1.2); margin:0 auto}
+.stage > svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible; font-family:var(--font-en)}
+.flow{animation:flow 1.8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-200}}
+.hud{position:absolute; transform:translate(-50%, calc(-100% - 16px)); display:flex; align-items:center; gap:8px; padding:7px 12px 7px 10px; border-radius:999px; white-space:nowrap;
+  font-family:var(--font-en); font-size:11.5px; line-height:1; color:#fff; background:rgba(12,20,34,.62); border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); pointer-events:none; animation:bob 5s ease-in-out infinite; animation-delay:var(--d, 0s)}
+.hud::before{content:''; width:6px; height:6px; border-radius:50%; background:#38BDF8; box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+.hud::after{content:''; position:absolute; left:50%; top:100%; width:1px; height:16px; background:linear-gradient(rgba(255,255,255,.45), transparent)}
+.hud b{font-weight:600; letter-spacing:.06em; color:rgba(255,255,255,.62); font-size:10.5px}
+.hud span{font-weight:600}
+.hud.l{color:var(--text); background:rgba(255,255,255,.86); border-color:var(--line); box-shadow:0 8px 24px -12px rgba(15,23,42,.25)}
+.hud.l b{color:var(--muted-2)}
+.hud.l::before{background:var(--blue); box-shadow:0 0 0 3px rgba(0,102,255,.14)}
+.hud.l::after{background:linear-gradient(rgba(15,23,42,.28), transparent)}
+@keyframes bob{50%{transform:translate(-50%, calc(-100% - 22px))}}
+
+/* =========================================================
+   Product marquee strip
+   ========================================================= */
+.strip{background:#fff; padding:56px 0 60px; border-bottom:1px solid var(--line)}
+.strip-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:28px}
+.strip-head .eyebrow{margin-bottom:10px}
+.strip-head h2{font-size:clamp(22px, 2.1vw, 28px); font-weight:800; letter-spacing:-.025em}
+.strip-head p{margin:6px 0 0; font-size:14px; color:var(--muted)}
+.marquee{overflow:hidden; padding:6px 0 18px;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%)}
+.track{display:flex; width:max-content; animation:marquee 80s linear infinite; will-change:transform}
+.marquee:hover .track, .marquee:focus-within .track{animation-play-state:paused}
+@keyframes marquee{from{transform:translate3d(0,0,0)} to{transform:translate3d(-50%,0,0)}}
+
+.pcard{flex:none; width:236px; margin-right:16px; text-align:left; background:#fff; border:1px solid var(--line); border-radius:var(--r-2xl); overflow:hidden;
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s}
+.pcard:hover{transform:translateY(-5px); border-color:#D4D9E1; box-shadow:0 22px 44px -22px rgba(13,17,23,.32)}
+.pcard-img{height:172px; padding:14px 16px 8px; background:radial-gradient(85% 75% at 50% 58%, #FFFFFF 0%, #F1F4F8 72%)}
+.pcard-img .stage{height:100%; width:auto; max-width:100%}
+.pcard-img svg, .pcard-img .photo{transition:transform .6s var(--ease)}
+.pcard:hover .pcard-img svg, .pcard:hover .pcard-img .photo{transform:scale(1.06)}
+.photo{display:block; width:100%; height:100%; object-fit:contain}
+.photo.fit{position:absolute; inset:0}
+.pcard-meta{padding:14px 16px 16px 18px; border-top:1px solid var(--line-2)}
+.pcard-cat{display:block; font-family:var(--font-en); font-size:10px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--muted-2)}
+.pcard-name{display:block; font-family:var(--font-en); font-size:17px; font-weight:700; letter-spacing:-.015em; margin-top:5px; color:var(--text)}
+.pcard-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:2px}
+.pcard-spec{font-family:var(--font-en); font-size:13px; color:var(--muted)}
+.pcard-go{width:28px; height:28px; flex:none; border-radius:50%; display:grid; place-items:center; background:#F2F4F7; color:var(--text); transition:background-color .3s, color .3s, transform .3s var(--ease)}
+.pcard-go svg{width:14px; height:14px}
+.pcard:hover .pcard-go{background:var(--blue); color:#fff; transform:rotate(-45deg)}
+
+/* =========================================================
+   Sections
+   ========================================================= */
+.sec{padding:clamp(88px, 10vw, 148px) 0}
+.sec.gray{background:var(--gray)}
+.sec-head{max-width:760px; margin:0 auto clamp(48px, 6vw, 72px); text-align:center}
+.sec-head h2{font-size:clamp(30px, 3.5vw, 46px); line-height:1.22; font-weight:800; letter-spacing:-.03em}
+.sec-head p{margin:18px auto 0; max-width:620px; font-size:clamp(15px, 1.2vw, 17.5px); color:var(--muted); line-height:1.75}
+
+/* Showcase (alternating split) */
+.split{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.22fr); gap:clamp(40px, 6vw, 96px); align-items:center}
+.split + .split{margin-top:clamp(96px, 11vw, 156px)}
+.split.rev{grid-template-columns:minmax(0, 1.22fr) minmax(0, 1fr)}
+.split.rev .split-copy{order:2}
+.split-copy h2{font-size:clamp(30px, 3.4vw, 46px); line-height:1.24; font-weight:800; letter-spacing:-.032em}
+.split-copy .desc{margin:22px 0 34px; font-size:clamp(15px, 1.2vw, 17.5px); line-height:1.78; color:var(--muted); max-width:520px}
+.stats{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border-top:1px solid var(--line); margin:0 0 30px}
+.stat{padding:20px 14px 0 0}
+.stat + .stat{padding-left:18px; border-left:1px solid var(--line)}
+.stat b{display:block; font-family:var(--font-en); font-size:clamp(19px, 1.9vw, 25px); font-weight:700; letter-spacing:-.025em; color:var(--ink); white-space:nowrap}
+.stat span{display:block; margin-top:4px; font-size:13px; line-height:1.45; color:var(--muted)}
+.ref{display:flex; align-items:flex-start; gap:10px; margin:0 0 32px; padding:14px 16px; border-radius:var(--r-xl); background:#fff; border:1px solid var(--line); font-size:13.5px; line-height:1.55; color:var(--muted)}
+.ref svg{width:18px; height:18px; flex:none; color:var(--blue); margin-top:1px}
+.apps{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 32px}
+.apps span{font-size:13px; padding:6px 12px; border-radius:999px; background:#fff; border:1px solid var(--line); color:#374151}
+.visual{position:relative; border-radius:var(--r-3xl); overflow:hidden; aspect-ratio:5/4;
+  background:radial-gradient(70% 62% at 50% 58%, #FFFFFF 0%, #EDF1F6 78%); border:1px solid var(--line)}
+.vbox{position:absolute; inset:11% 5% 5%; container-type:size; display:flex; align-items:center; justify-content:center}
+.vbox .stage{width:min(100cqw, calc(100cqh * var(--r, 1.2)))}
+.visual-tag{position:absolute; left:22px; top:20px; font-family:var(--font-en); font-size:10.5px; font-weight:600; letter-spacing:.16em; color:var(--muted-2)}
+.visual-tag i{display:inline-block; width:6px; height:6px; border-radius:50%; background:#22C55E; margin-right:8px; vertical-align:1px; box-shadow:0 0 0 3px rgba(34,197,94,.15)}
+
+/* Advantages */
+.adv-grid{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); border-top:1px solid var(--line)}
+.adv{position:relative; padding:44px 28px 8px 0}
+.adv + .adv{padding-left:28px; border-left:1px solid var(--line)}
+.adv::before{content:''; position:absolute; left:0; top:-1px; height:2px; width:0; background:var(--blue); transition:width .7s var(--ease)}
+.adv:hover::before{width:100%}
+.adv-ic{width:46px; height:46px; color:var(--blue); margin-bottom:30px; transition:transform .5s var(--ease)}
+.adv:hover .adv-ic{transform:translateY(-4px)}
+.adv-no{font-family:var(--font-en); font-size:12px; font-weight:600; letter-spacing:.16em; color:var(--muted-2); margin-bottom:10px}
+.adv h3{font-size:20px; line-height:1.35; font-weight:700; letter-spacing:-.025em; margin-bottom:10px}
+.adv p{margin:0 0 20px; font-size:15px; line-height:1.65; color:var(--muted)}
+.tags{display:flex; flex-wrap:wrap; gap:6px}
+.tag{font-size:12px; line-height:1; padding:7px 10px; border-radius:999px; background:var(--gray); color:#4B5563; white-space:nowrap}
+
+/* Solutions */
+.sol-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px}
+.sol{position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:540px; border-radius:var(--r-3xl); overflow:hidden; color:#fff; isolation:isolate; text-align:left;
+  background:radial-gradient(90% 60% at 50% 32%, #123462 0%, #0A1426 58%, #070C16 100%)}
+.sol:nth-child(2){background:radial-gradient(90% 60% at 50% 32%, #0E3B57 0%, #08182A 58%, #060B14 100%)}
+.sol:nth-child(3){background:radial-gradient(90% 60% at 50% 32%, #183160 0%, #0B1528 58%, #070B15 100%)}
+.sol-art{position:absolute; inset:0; z-index:-2; transition:transform .9s var(--ease)}
+.sol:hover .sol-art{transform:scale(1.045)}
+.sol-art svg{position:absolute; left:50%; top:38%; width:100%; max-width:none; transform:translate(-50%, -50%)}
+.sol::after{content:''; position:absolute; inset:38% 0 0; z-index:-1; background:linear-gradient(180deg, rgba(6,10,18,0) 0%, rgba(6,10,18,.88) 55%, rgba(6,10,18,.96) 100%)}
+.sol-body{padding:32px 30px 32px}
+.sol .eyebrow{color:var(--sky); margin-bottom:12px}
+.sol h3{font-size:clamp(21px, 1.9vw, 25px); line-height:1.3; font-weight:800; letter-spacing:-.025em; margin-bottom:10px}
+.sol p{margin:0 0 24px; font-size:15px; line-height:1.65; color:rgba(255,255,255,.66)}
+.sol-link{display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:15px; padding-bottom:3px; border-bottom:1px solid rgba(255,255,255,.32); transition:border-color .3s, gap .3s var(--ease)}
+.sol-link:hover{border-color:#fff; gap:10px}
+.sol-link svg{width:15px; height:15px}
+.la{fill:none; stroke:rgba(214,228,255,.55); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round}
+.la-dim{stroke:rgba(214,228,255,.22)}
+.la-hot{fill:rgba(0,102,255,.22); stroke:#5AA9FF; stroke-width:1.6}
+.la-flow{fill:none; stroke:#38BDF8; stroke-width:1.6; stroke-dasharray:4 7; animation:laflow 1.2s linear infinite}
+@keyframes laflow{to{stroke-dashoffset:-22}}
+.la-cell{fill:rgba(0,102,255,.08); stroke:rgba(90,169,255,.6); stroke-width:1.2; animation:cell 3.6s ease-in-out infinite; animation-delay:var(--d, 0s)}
+@keyframes cell{0%,15%{fill:rgba(0,102,255,.06)} 35%,70%{fill:rgba(0,120,255,.42)} 100%{fill:rgba(0,102,255,.06)}}
+
+/* CTA banner */
+.cta{position:relative; overflow:hidden; isolation:isolate; background:var(--ink); color:#fff; text-align:center; padding:clamp(96px, 11vw, 152px) 0}
+.cta::before{content:''; position:absolute; inset:0; z-index:-1;
+  background-image:linear-gradient(rgba(90,169,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(90,169,255,.09) 1px, transparent 1px);
+  background-size:56px 56px; background-position:center;
+  -webkit-mask-image:radial-gradient(60% 70% at 50% 50%, #000 10%, transparent 75%); mask-image:radial-gradient(60% 70% at 50% 50%, #000 10%, transparent 75%)}
+.cta::after{content:''; position:absolute; z-index:-1; left:50%; top:100%; width:1100px; height:520px; transform:translate(-50%, -55%); border-radius:50%;
+  background:radial-gradient(closest-side, rgba(0,102,255,.5), rgba(0,102,255,0)); filter:blur(10px)}
+.cta .eyebrow{color:var(--sky)}
+.cta h2{font-size:clamp(28px, 3.4vw, 46px); line-height:1.26; font-weight:800; letter-spacing:-.032em; max-width:18em; margin:0 auto}
+.cta p{margin:22px auto 42px; max-width:600px; font-size:clamp(15px, 1.2vw, 17.5px); line-height:1.75; color:rgba(255,255,255,.66)}
+.cta-btns{display:flex; flex-wrap:wrap; justify-content:center; gap:12px}
+
+/* Footer */
+.ft{background:var(--navy); color:rgba(255,255,255,.6); font-size:14px; padding:76px 0 40px}
+.ft-top{display:grid; grid-template-columns:1.5fr repeat(4, minmax(0, 1fr)); gap:40px; padding-bottom:56px; border-bottom:1px solid rgba(255,255,255,.08)}
+.ft .logo{color:#fff}
+.ft-brand p{margin:20px 0 26px; max-width:300px; line-height:1.7}
+.ft-contact{display:flex; flex-direction:column; gap:8px; font-family:var(--font-en); font-size:13.5px}
+.ft-contact a{display:inline-flex; align-items:center; gap:8px; color:rgba(255,255,255,.78)}
+.ft-contact a:hover{color:#fff}
+.ft-contact svg{width:15px; height:15px; color:#4D9BFF}
+.ft h4{font-size:13px; font-weight:600; color:#fff; letter-spacing:.02em; margin-bottom:20px}
+.ft ul{list-style:none; margin:0; padding:0; display:grid; gap:13px}
+.ft-top a, .ft-top button{transition:color .2s; text-align:left}
+.ft-top li a:hover, .ft-top li button:hover{color:#fff}
+.ft-biz{padding-top:32px; font-size:13px; line-height:1.95; color:rgba(255,255,255,.5)}
+.ft-biz p{margin:0; display:flex; flex-wrap:wrap; column-gap:0}
+.ft-biz p > span{display:inline-flex; align-items:center}
+.ft-biz p > span + span::before{content:''; width:1px; height:11px; background:rgba(255,255,255,.18); margin:0 12px}
+.ft-biz em{font-style:normal; color:rgba(255,255,255,.75)}
+.ft-copy{margin-top:22px; font-family:var(--font-en); font-size:12.5px; color:rgba(255,255,255,.38); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px}
+
+/* =========================================================
+   Dialogs
+   ========================================================= */
+dialog{padding:0; border:0; margin:auto; width:min(1000px, calc(100vw - 32px)); max-width:none; max-height:calc(100dvh - 40px); border-radius:var(--r-3xl); background:#fff; color:var(--text);
+  overflow:auto; overscroll-behavior:contain; box-shadow:0 40px 120px -24px rgba(2,8,23,.55)}
+dialog.md{width:min(760px, calc(100vw - 32px))}
+dialog.lg{width:min(1160px, calc(100vw - 32px))}
+dialog::backdrop{background:rgba(5,8,14,.58); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+dialog[open]{animation:dlgIn .42s var(--ease)}
+@keyframes dlgIn{from{opacity:0; transform:translateY(18px) scale(.985)}}
+.dlg-x{position:absolute; top:16px; right:16px; z-index:3; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:#F2F4F7; transition:background-color .2s, transform .3s var(--ease)}
+.dlg-x:hover{background:#E6E9EE; transform:rotate(90deg)}
+.dlg-x svg{width:18px; height:18px}
+.dlg-wrap{position:relative}
+
+/* Product */
+.pd{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)}
+.pd-vis{position:relative; display:flex; align-items:center; justify-content:center; padding:56px 40px; min-height:460px; background:radial-gradient(80% 70% at 50% 55%, #FFFFFF 0%, #EDF1F6 80%); border-right:1px solid var(--line-2)}
+.pd-vis .stage{width:100%; max-width:440px}
+.pd-vis .visual-tag{top:22px; left:24px}
+.pd-info{padding:52px 44px 40px}
+.pd-name{font-family:var(--font-en); font-size:clamp(28px, 3vw, 36px); font-weight:800; letter-spacing:-.03em; line-height:1.1}
+.pd-sub{margin:10px 0 0; font-size:15.5px; color:var(--muted)}
+.pd-hl{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:26px 0 24px}
+.hl{border:1px solid var(--line); border-radius:var(--r-xl); padding:13px 14px}
+.hl b{display:block; font-family:var(--font-en); font-size:17px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.hl span{display:block; margin-top:2px; font-size:12px; color:var(--muted)}
+.spec{margin:0; border-top:1px solid var(--line)}
+.spec div{display:grid; grid-template-columns:42% 1fr; gap:12px; padding:11px 0; border-bottom:1px solid var(--line-2); font-size:14px}
+.spec dt{color:var(--muted)}
+.spec dd{margin:0; font-weight:500; color:var(--text)}
+.pd-feat{margin:24px 0 0}
+.pd-feat h4{font-size:13px; font-weight:600; color:var(--text); margin-bottom:10px}
+.pd-act{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px}
+.pd-note{margin:16px 0 0; font-size:12px; color:var(--muted-2)}
+
+/* Catalog */
+.cat-head{padding:44px 44px 24px; border-bottom:1px solid var(--line-2); position:sticky; top:0; background:rgba(255,255,255,.92); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); z-index:2}
+.cat-head h3{font-size:clamp(24px, 2.4vw, 30px); font-weight:800; letter-spacing:-.03em}
+.cat-head p{margin:6px 0 20px; font-size:14.5px; color:var(--muted)}
+.tabs{display:flex; flex-wrap:wrap; gap:8px}
+.tab{height:38px; padding:0 16px; border-radius:999px; border:1px solid var(--line); font-size:14px; font-weight:500; display:inline-flex; align-items:center; gap:8px; transition:background-color .2s, color .2s, border-color .2s}
+.tab:hover{border-color:var(--text)}
+.tab[aria-selected="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+.tab i{font-style:normal; font-family:var(--font-en); font-size:12px; opacity:.55}
+.cat-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:16px; padding:28px 44px 44px}
+.cat-grid .pcard{width:auto; margin:0}
+
+/* Inquiry */
+.iq{padding:48px 44px 40px}
+.iq-head h3{font-size:clamp(24px, 2.4vw, 30px); font-weight:800; letter-spacing:-.03em}
+.iq-head p{margin:10px 0 0; font-size:15px; color:var(--muted); line-height:1.7; max-width:560px}
+.iq-form{display:grid; grid-template-columns:1fr 1fr; gap:18px 16px; margin-top:30px}
+.f{display:flex; flex-direction:column; gap:8px; min-width:0}
+.f.full{grid-column:1 / -1}
+.f > label, .f > .lbl{font-size:13px; font-weight:600; color:#374151}
+.req{color:var(--blue); margin-left:2px}
+.f input, .f select, .f textarea{width:100%; height:48px; padding:0 14px; border:1px solid var(--line); border-radius:var(--r-xl); background:#fff; font:inherit; font-size:15px; color:var(--text);
+  transition:border-color .2s, box-shadow .2s}
+.f select{appearance:none; -webkit-appearance:none; padding-right:40px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.f textarea{height:auto; min-height:128px; padding:12px 14px; resize:vertical; line-height:1.6}
+.f input::placeholder, .f textarea::placeholder{color:#A3AAB5}
+.f input:focus, .f select:focus, .f textarea:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 4px rgba(0,102,255,.12)}
+.f.err input, .f.err select, .f.err textarea{border-color:#E5484D; box-shadow:0 0 0 4px rgba(229,72,77,.1)}
+.f .msg{display:none; font-size:12.5px; color:#D93036}
+.f.err .msg{display:block}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{position:relative}
+.chip input{position:absolute; opacity:0; width:1px; height:1px}
+.chip span{display:inline-flex; align-items:center; height:38px; padding:0 15px; border-radius:999px; border:1px solid var(--line); font-size:14px; cursor:pointer; transition:background-color .2s, color .2s, border-color .2s; user-select:none}
+.chip span:hover{border-color:var(--text)}
+.chip input:checked + span{background:var(--ink); border-color:var(--ink); color:#fff}
+.chip input:focus-visible + span{outline:2px solid var(--blue); outline-offset:2px}
+.consent{display:flex; align-items:flex-start; gap:10px; font-size:13px; line-height:1.6; color:var(--muted); cursor:pointer}
+.consent input{width:18px; height:18px; margin:1px 0 0; accent-color:var(--blue); flex:none}
+.hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+.iq-foot{grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:22px; margin-top:6px; border-top:1px solid var(--line-2)}
+.iq-direct{font-size:13px; color:var(--muted); line-height:1.7}
+.iq-direct b{color:var(--text); font-weight:600}
+.iq-direct a{font-family:var(--font-en); color:var(--text); font-weight:600}
+.iq-direct a:hover{color:var(--blue)}
+.iq-done{text-align:center; padding:72px 40px 56px}
+.iq-done .ok{width:64px; height:64px; margin:0 auto 24px; border-radius:50%; display:grid; place-items:center; background:rgba(0,102,255,.1); color:var(--blue)}
+.iq-done .ok svg{width:30px; height:30px}
+.iq-done h3{font-size:26px; font-weight:800; letter-spacing:-.03em}
+.iq-done p{margin:12px auto 0; max-width:440px; color:var(--muted); font-size:15px; line-height:1.7}
+.iq-done .contact{margin:24px auto 0; display:inline-flex; gap:18px; flex-wrap:wrap; justify-content:center; font-family:var(--font-en); font-size:14px; font-weight:600}
+.iq-done .contact a:hover{color:var(--blue)}
+.iq-done .row{display:flex; justify-content:center; gap:10px; margin-top:32px; flex-wrap:wrap}
+[hidden]{display:none!important}
+
+/* =========================================================
+   Reveal on scroll
+   ========================================================= */
+.js .reveal{opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:var(--d, 0s)}
+.js .reveal.in{opacity:1; transform:none}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width:1180px){
+  .gnb a{padding:8px 10px; font-size:14.5px}
+  .hdr-in{gap:20px}
+  .ft-top{grid-template-columns:repeat(4, minmax(0, 1fr))}
+  .ft-brand{grid-column:1 / -1}
+}
+@media (max-width:1024px){
+  :root{--hdr:64px}
+  .gnb, .hdr-r > .lang{display:none}
+  .burger{display:inline-block}
+  .gnb + .hdr-r{margin-left:auto}
+  .hero{min-height:auto}
+  .hero-scrim{display:none}
+  .hero-inner{order:1; flex:none; padding-top:calc(var(--hdr) + 48px); text-align:center; justify-content:center}
+  .hero-copy{padding:0; margin:0 auto}
+  .hero .eyebrow{justify-content:center}
+  .hero .lead{margin-left:auto; margin-right:auto}
+  .hero-scene{order:2; position:relative; inset:auto; width:100%; max-width:760px; margin:28px auto 0; padding:0 8px; container-type:normal; display:block}
+  .hero-scene .stage{width:100%}
+  .hero-foot{order:3; position:relative}
+  .hero-foot ul{grid-template-columns:repeat(2, minmax(0, 1fr)); row-gap:18px}
+  .hero-foot li:nth-child(3){padding-left:0; border-left:0}
+  .split, .split.rev{grid-template-columns:1fr; gap:44px}
+  .split.rev .split-copy{order:0}
+  .adv-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .adv:nth-child(3){padding-left:0; border-left:0}
+  .adv:nth-child(n+3){border-top:1px solid var(--line); margin-top:36px}
+  .sol-grid{grid-template-columns:1fr; gap:16px}
+  .sol{min-height:440px}
+  .sol-art svg{width:min(560px, 100%); top:40%}
+  .pd{grid-template-columns:1fr}
+  .pd-vis{min-height:300px; border-right:0; border-bottom:1px solid var(--line-2); padding:56px 24px 28px}
+}
+@media (max-width:640px){
+  .container{padding:0 20px}
+  .hdr-cta{display:none}
+  .hero-inner{padding-top:calc(var(--hdr) + 36px)}
+  .hero h1{font-size:clamp(32px, 9vw, 40px)}
+  .hero-scene{width:136%; max-width:none; margin-left:-18%; padding:0}
+  .hero-foot ul{padding:18px 0 22px}
+  .hero-foot li + li{padding-left:14px}
+  .hero-foot b{font-size:13px}
+  .strip{padding:44px 0 48px}
+  .strip-head{flex-direction:column; align-items:flex-start; gap:12px}
+  .pcard{width:208px; margin-right:12px}
+  .pcard-img{height:150px}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .stat + .stat{padding-left:12px}
+  .stat b{font-size:17px}
+  .stat span{font-size:12px}
+  .visual{aspect-ratio:1 / 1}
+  .vbox{inset:14% 3% 3%}
+  .hud{display:none}
+  .adv-grid{grid-template-columns:1fr}
+  .adv, .adv + .adv{padding:36px 0 4px; border-left:0}
+  .adv + .adv{border-top:1px solid var(--line); margin-top:32px}
+  .adv:nth-child(n+3){margin-top:32px}
+  .adv-ic{margin-bottom:22px}
+  .sol{min-height:400px}
+  .sol-body{padding:26px 22px}
+  .ft-top{grid-template-columns:1fr 1fr; gap:36px 20px}
+  .ft-biz p{flex-direction:column}
+  .ft-biz p > span + span::before{display:none}
+  dialog, dialog.md, dialog.lg{width:100vw; max-height:94dvh; margin:auto 0 0; border-radius:22px 22px 0 0}
+  dialog[open]{animation:sheetIn .45s var(--ease)}
+  .pd-info{padding:30px 22px 28px}
+  .pd-hl{grid-template-columns:1fr 1fr 1fr}
+  .hl{padding:11px 10px}
+  .hl b{font-size:15px}
+  .cat-head{padding:30px 22px 18px}
+  .cat-grid{grid-template-columns:1fr 1fr; gap:10px; padding:18px 22px 28px}
+  .cat-grid .pcard-img{height:130px}
+  .iq{padding:34px 22px 26px}
+  .iq-form{grid-template-columns:1fr}
+}
+@keyframes sheetIn{from{transform:translateY(40px); opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important}
+  .track{animation:none!important}
+  .marquee{overflow-x:auto; -webkit-mask-image:none; mask-image:none}
+  .track > [aria-hidden="true"]{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Shared SVG paint servers (gradients / filters) used by every illustration on the page -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lgMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0066FF"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient>
+    <!-- graphite (battery packs) -->
+    <linearGradient id="gTopG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E596B"/><stop offset="1" stop-color="#2B3341"/></linearGradient>
+    <linearGradient id="gFrontG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C3441"/><stop offset="1" stop-color="#161B23"/></linearGradient>
+    <linearGradient id="gSideG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B212B"/><stop offset="1" stop-color="#0D1116"/></linearGradient>
+    <!-- steel blue (mobility) -->
+    <linearGradient id="gTopS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C5E74"/><stop offset="1" stop-color="#2A3747"/></linearGradient>
+    <linearGradient id="gFrontS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#273443"/><stop offset="1" stop-color="#121A24"/></linearGradient>
+    <linearGradient id="gSideS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18212C"/><stop offset="1" stop-color="#0B1118"/></linearGradient>
+    <!-- silver (rack chassis) -->
+    <linearGradient id="gTopL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F9FB"/><stop offset="1" stop-color="#DCE1E8"/></linearGradient>
+    <linearGradient id="gFrontL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFF2F6"/><stop offset="1" stop-color="#D2D8E0"/></linearGradient>
+    <linearGradient id="gSideL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFC7D2"/><stop offset="1" stop-color="#9AA5B3"/></linearGradient>
+    <linearGradient id="gPanelL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F8FA"/><stop offset="1" stop-color="#E2E6EC"/></linearGradient>
+    <linearGradient id="gPanelD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262E3A"/><stop offset="1" stop-color="#141920"/></linearGradient>
+    <radialGradient id="gRed" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#FF7A7A"/><stop offset="1" stop-color="#C21B1B"/></radialGradient>
+    <radialGradient id="gShadow"><stop offset="0" stop-color="#0B1220" stop-opacity=".32"/><stop offset=".55" stop-color="#0B1220" stop-opacity=".12"/><stop offset="1" stop-color="#0B1220" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gGlow"><stop offset="0" stop-color="#1D6BFF" stop-opacity=".55"/><stop offset=".6" stop-color="#1D6BFF" stop-opacity=".12"/><stop offset="1" stop-color="#1D6BFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gFade"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="mFade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#gFade)"/></mask>
+    <filter id="fGlow" x="-100%" y="-600%" width="300%" height="1300%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="fGlow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+</svg>
+
+<a class="skip" href="#main" data-i18n="a11y.skip">본문 바로가기</a>
+
+<!-- ============ 1. Header ============ -->
+<header class="hdr" id="hdr">
+  <div class="container hdr-in">
+    <a href="#top" class="logo" aria-label="KOREA BTS">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#lgMark)"/><path d="M17.6 6.5 9.4 17.6h6.1l-1.6 7.9 8.7-11.6h-6.3z" fill="#fff"/></svg>
+      <span>KOREA <b>BTS</b></span>
+    </a>
+    <nav class="gnb" aria-label="Main">
+      <a href="#top" data-nav="home" data-i18n="nav.home">홈</a>
+      <a href="#products" data-nav="products" data-i18n="nav.products">제품소개</a>
+      <a href="#solutions" data-nav="solutions" data-i18n="nav.solutions">솔루션</a>
+      <a href="#stepai" data-nav="stepai" data-i18n="nav.stepai">StepAI</a>
+      <a href="#company" data-nav="company" data-i18n="nav.company">회사소개</a>
+      <a href="#partner" data-act="inquiry" data-i18n="nav.contact">문의하기</a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true" lang="ko">KR</button><span class="sep">/</span><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button><span class="sep">/</span><button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">CN</button>
+      </div>
+      <button type="button" class="btn btn-sm hdr-cta" data-act="inquiry" data-i18n="hdr.cta">상담 문의</button>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" data-i18n-aria="hdr.menu" aria-label="메뉴"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav">
+    <nav aria-label="Mobile">
+      <a href="#top" data-i18n="nav.home">홈</a>
+      <a href="#products" data-i18n="nav.products">제품소개</a>
+      <a href="#solutions" data-i18n="nav.solutions">솔루션</a>
+      <a href="#stepai" data-i18n="nav.stepai">StepAI</a>
+      <a href="#company" data-i18n="nav.company">회사소개</a>
+      <a href="#partner" data-act="inquiry" data-i18n="nav.contact">문의하기</a>
+    </nav>
+    <div class="mnav-foot">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KR</button><span class="sep">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button><span class="sep">/</span><button type="button" data-lang="zh" aria-pressed="false">CN</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-primary" data-act="inquiry" data-i18n="hdr.cta">상담 문의</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 2. Hero ============ -->
+<section class="hero" id="top" data-spy="home">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-scene" aria-hidden="true"><div class="stage" id="heroStage"></div></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow rise" style="--d:.05s">INTEGRATED LFP BATTERY SYSTEM</p>
+      <h1 class="rise" style="--d:.15s" data-i18n="hero.title">전 산업을 아우르는<br>리튬인산철 배터리 솔루션</h1>
+      <p class="lead rise" style="--d:.28s" data-i18n="hero.sub">고성능 BMS부터 ESS/UPS, 산업용 모빌리티, 화재 감지 및 Re-Use 시스템까지 — 코리아비티에스가 완성하는 통합 전력 아키텍처.</p>
+      <div class="rise" style="--d:.4s">
+        <a class="btn btn-white" href="#products"><span data-i18n="hero.cta">자세히 보기</span>
+          <svg class="mv-y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="container">
+      <ul>
+        <li><small>Cell Chemistry</small><b>LiFePO4 · 3.2V/Cell</b></li>
+        <li><small>Certification</small><b>KS C IEC 62619 · 62620</b></li>
+        <li><small>Voltage Range</small><b>12.8V – 380V</b></li>
+        <li><small>Warranty</small><b data-i18n="hero.as">A/S 2년</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. Product marquee ============ -->
+<section class="strip" id="products" data-spy="products" aria-labelledby="stripTitle">
+  <div class="container strip-head">
+    <div>
+      <p class="eyebrow">PRODUCT LINEUP</p>
+      <h2 id="stripTitle" data-i18n="strip.title">전 제품 라인업</h2>
+      <p data-i18n="strip.sub">16개 모델 · 카드를 선택하면 상세 사양을 확인할 수 있습니다</p>
+    </div>
+    <button type="button" class="link-arrow" data-act="catalog"><span data-i18n="strip.all">전체 제품 보기</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="marquee" id="marquee">
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<!-- ============ 4. Alternating split showcase ============ -->
+<section class="sec gray" id="showcase" data-spy="products">
+  <div class="container">
+
+    <article class="split">
+      <div class="split-copy reveal">
+        <p class="eyebrow">ESS &amp; UPS SOLUTION</p>
+        <h2 data-i18n="sc1.title">고용량·고전압<br>모듈형 배터리 시스템</h2>
+        <p class="desc" data-i18n="sc1.desc">자체 개발한 모듈형 아키텍처로 산업용 ESS, UPS 및 정류기 환경에 최적화된 안정적인 전력을 공급합니다.</p>
+        <div class="stats">
+          <div class="stat"><b>192–380V</b><span data-i18n="sc1.s1">UPS 모듈 전압 범위</span></div>
+          <div class="stat"><b data-i18n="sc1.s2v">10–15년</b><span data-i18n="sc1.s2">LFP UPS 기대 수명</span></div>
+          <div class="stat"><b>60–70%</b><span data-i18n="sc1.s3">납축전지 대비 공간·중량 절감</span></div>
+        </div>
+        <p class="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="sc1.ref">국내 최초 대용량 UPS 배터리 시스템 납품 — 철도공사 · 서울교통공사 · POSCO</span></p>
+        <button type="button" class="btn btn-dark" data-act="catalog:ups"><span data-i18n="sc1.btn">ESS/UPS 솔루션 보기</span>
+          <svg class="mv-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="visual reveal" style="--d:.12s" aria-hidden="true">
+        <span class="visual-tag"><i></i>MODULAR ARCHITECTURE</span>
+        <div class="vbox"><div class="stage" id="sc1Stage"></div></div>
+      </div>
+    </article>
+
+    <article class="split rev">
+      <div class="split-copy reveal">
+        <p class="eyebrow">INDUSTRIAL &amp; MOBILITY</p>
+        <h2 data-i18n="sc2.title">산업용 모빌리티·특수차량<br>통합 LFP 시스템</h2>
+        <p class="desc" data-i18n="sc2.desc">청소차, 지게차, 골프카트, 캠핑카부터 무시동 콜드체인까지 — 현장에 맞춘 고효율 배터리 팩을 설계합니다.</p>
+        <div class="stats">
+          <div class="stat"><b>24V · 36V</b><span data-i18n="sc2.s1">시스템 전압</span></div>
+          <div class="stat"><b>8,832Wh</b><span data-i18n="sc2.s2">최대 팩 용량</span></div>
+          <div class="stat"><b>200A</b><span data-i18n="sc2.s3">연속 충·방전 전류 (BMS)</span></div>
+        </div>
+        <div class="apps" data-i18n-list="sc2.apps"></div>
+        <button type="button" class="btn btn-dark" data-act="catalog:mobility"><span data-i18n="sc2.btn">모빌리티 제품 보기</span>
+          <svg class="mv-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="visual reveal" style="--d:.12s" aria-hidden="true">
+        <span class="visual-tag"><i></i>24V / 36V MOBILITY PACKS</span>
+        <div class="vbox"><div class="stage" id="sc2Stage"></div></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ 5. Core advantages ============ -->
+<section class="sec" id="advantages" data-spy="stepai">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="eyebrow center">CORE TECHNOLOGY</p>
+      <h2 data-i18n="adv.title">핵심 기술력</h2>
+      <p data-i18n="adv.sub">안전하고 합리적인 LFP 배터리 기술로 산업 현장의 전력 기준을 높입니다.</p>
+    </header>
+    <div class="adv-grid">
+      <article class="adv reveal">
+        <svg class="adv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/><path d="M12.6 8.6 10.2 12.2h3.6l-2.4 3.4"/></svg>
+        <div class="adv-no">01</div>
+        <h3 data-i18n="adv.1t">최고 수준의 BMS</h3>
+        <p data-i18n="adv.1d">정밀 셀 밸런싱 및 지능형 전력 관리</p>
+        <div class="tags" data-i18n-list="adv.1g"></div>
+      </article>
+      <article class="adv reveal" style="--d:.08s">
+        <svg class="adv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l7.5 3.1v6.2c0 4.6-3.1 7.9-7.5 9.4-4.4-1.5-7.5-4.8-7.5-9.4V5.9L12 2.8z"/><path d="M12 8.4c1.7 1.6 2.8 3 2.8 4.6a2.8 2.8 0 0 1-5.6 0c0-1 .4-1.8 1.1-2.5.2.9.7 1.4 1.3 1.4-.3-1.3-.1-2.4.4-3.5z"/></svg>
+        <div class="adv-no">02</div>
+        <h3 data-i18n="adv.2t">화재 감지 및 제어</h3>
+        <p data-i18n="adv.2d">다중 안전 보호 설계와 열폭주 선제 대응</p>
+        <div class="tags" data-i18n-list="adv.2g"></div>
+      </article>
+      <article class="adv reveal" style="--d:.16s">
+        <svg class="adv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="8" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/><rect x="13" y="13" width="8" height="8" rx="1.6" stroke-dasharray="2 2"/><path d="M17 15.5v3M15.5 17h3"/></svg>
+        <div class="adv-no">03</div>
+        <h3 data-i18n="adv.3t">모듈형 확장 설계</h3>
+        <p data-i18n="adv.3d">고용량·고전압 맞춤형 시스템 구성</p>
+        <div class="tags" data-i18n-list="adv.3g"></div>
+      </article>
+      <article class="adv reveal" id="stepai" style="--d:.24s">
+        <svg class="adv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M17.8 3.2v3.4h-3.4M6.2 20.8v-3.4h3.4"/><path d="M12 8.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg>
+        <div class="adv-no">04</div>
+        <h3 data-i18n="adv.4t">친환경 Re-Use &amp; StepAI</h3>
+        <p data-i18n="adv.4d">자원 순환 배터리 및 AI 기반 수명 예측</p>
+        <div class="tags" data-i18n-list="adv.4g"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. Solutions ============ -->
+<section class="sec gray" id="solutions" data-spy="solutions">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="eyebrow center">SOLUTIONS</p>
+      <h2 data-i18n="sol.title">3대 핵심 적용 분야</h2>
+      <p data-i18n="sol.sub">설계부터 납품, 유지보수까지 산업별 맞춤형 원스톱 LFP 에너지 아키텍처를 제공합니다.</p>
+    </header>
+    <div class="sol-grid">
+
+      <article class="sol reveal">
+        <div class="sol-art" aria-hidden="true">
+          <svg viewBox="0 0 400 320">
+            <ellipse cx="214" cy="262" rx="190" ry="20" fill="url(#gGlow)"/>
+            <path class="la la-dim" d="M20 262H392"/>
+            <path class="la" d="M66 240V184q0-20 20-20h214v74h-8a30 30 0 0 0-60 0h-90a30 30 0 0 0-60 0z"/>
+            <path class="la" d="M150 164l10-92M276 164l-6-92M146 72h132M152 79h122"/>
+            <path class="la" d="M184 164v-30h28M186 134l-7-32h12"/>
+            <path class="la" d="M246 164l12-42"/><ellipse class="la" cx="262" cy="118" rx="14" ry="4.5" transform="rotate(-24 262 118)"/>
+            <path class="la" d="M308 38v212M320 38v212M308 62h12M308 150h12M308 238h12"/>
+            <path class="la" d="M300 206l8-10M322 190h8v58h-8z"/>
+            <path class="la" d="M326 244h64l2 7h-66z"/>
+            <circle class="la" cx="112" cy="238" r="24"/><circle class="la la-dim" cx="112" cy="238" r="9"/>
+            <circle class="la" cx="262" cy="236" r="26"/><circle class="la la-dim" cx="262" cy="236" r="10"/>
+            <g filter="url(#fGlow2)">
+              <rect class="la-hot" x="146" y="174" width="96" height="50" rx="5"/>
+            </g>
+            <path class="la" style="stroke:rgba(90,169,255,.55)" d="M170 180v38M194 180v38M218 180v38"/>
+            <path d="M195.5 186.5l-7 11h5.5l-2 9 7.5-11.5h-5.6z" fill="#BFE0FF"/>
+            <path class="la-flow" d="M242 210h12l8 26"/>
+            <text x="160" y="235" font-family="Inter, sans-serif" font-size="8" font-weight="600" letter-spacing="1.6" fill="#5AA9FF">LFP PACK</text>
+          </svg>
+        </div>
+        <div class="sol-body">
+          <p class="eyebrow">Industrial Mobility</p>
+          <h3 data-i18n="sol.1t">산업용 모빌리티</h3>
+          <p data-i18n="sol.1d">청소차, 골프카트, 지게차, 고소작업대용 고출력 배터리 시스템</p>
+          <button type="button" class="sol-link" data-act="inquiry:quote:sol-mobility"><span data-i18n="sol.link">솔루션 문의</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </article>
+
+      <article class="sol reveal" style="--d:.1s">
+        <div class="sol-art" aria-hidden="true">
+          <svg viewBox="0 0 400 320">
+            <ellipse cx="200" cy="262" rx="190" ry="20" fill="url(#gGlow)"/>
+            <path class="la la-dim" d="M20 262H392"/>
+            <rect class="la" x="72" y="46" width="108" height="212" rx="6"/>
+            <rect class="la" x="194" y="46" width="108" height="212" rx="6"/>
+            <g id="laRackA"></g>
+            <path class="la-flow" d="M126 46V28h122v18M248 28h96v54"/>
+            <path class="la" d="M344 58l-16 200M344 58l16 200M332 104h24M329 146h30M325 196h38M318 84h52M321 126h46M332 104l27 42M356 104l-27 42M329 146l34 50M359 146l-34 50"/>
+            <circle cx="344" cy="58" r="3" fill="#5AA9FF"/>
+          </svg>
+        </div>
+        <div class="sol-body">
+          <p class="eyebrow">ESS &amp; UPS Power</p>
+          <h3 data-i18n="sol.2t">에너지 저장 및 비상전원</h3>
+          <p data-i18n="sol.2d">모듈형 ESS, UPS BPU 및 정류기용 무정전 전력 인프라</p>
+          <button type="button" class="sol-link" data-act="inquiry:quote:sol-ess"><span data-i18n="sol.link">솔루션 문의</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </article>
+
+      <article class="sol reveal" style="--d:.2s">
+        <div class="sol-art" aria-hidden="true">
+          <svg viewBox="0 0 400 320">
+            <ellipse cx="200" cy="262" rx="190" ry="20" fill="url(#gGlow)"/>
+            <path class="la la-dim" d="M20 262H392"/>
+            <rect class="la" x="26" y="70" width="234" height="140" rx="6"/>
+            <path class="la la-dim" d="M84 76v128M142 76v128M200 76v128"/>
+            <rect class="la" x="238" y="80" width="16" height="44" rx="2"/>
+            <path class="la la-dim" d="M242 88h8M242 96h8M242 104h8M242 112h8"/>
+            <path class="la" d="M266 210V104q0-8 8-8h46q10 0 15 8l25 46q4 6 4 14v46z"/>
+            <path class="la" d="M276 108h44l20 38h-64z"/>
+            <path class="la" d="M20 212h352"/>
+            <circle class="la" cx="80" cy="226" r="20"/><circle class="la la-dim" cx="80" cy="226" r="7"/>
+            <circle class="la" cx="128" cy="226" r="20"/><circle class="la la-dim" cx="128" cy="226" r="7"/>
+            <circle class="la" cx="318" cy="226" r="20"/><circle class="la la-dim" cx="318" cy="226" r="7"/>
+            <g transform="translate(112 140)" class="la" style="stroke:rgba(190,224,255,.8)">
+              <path d="M0-26V26M-22.5-13 22.5 13M-22.5 13 22.5-13"/>
+              <path d="M-6-20 0-14 6-20M-6 20 0 14 6 20M-20.5-4-14.7-7.4-14.9-15.6M20.5 4 14.7 7.4 14.9 15.6M-20.5 4-14.7 7.4-14.9 15.6M20.5-4 14.7-7.4 14.9-15.6"/>
+            </g>
+            <g filter="url(#fGlow2)"><rect class="la-hot" x="162" y="214" width="84" height="22" rx="4"/></g>
+            <path class="la" style="stroke:rgba(90,169,255,.55)" d="M183 218v14M204 218v14M225 218v14"/>
+            <path class="la-flow" d="M232 214V140h14v-16"/>
+            <text x="162" y="252" font-family="Inter, sans-serif" font-size="8" font-weight="600" letter-spacing="1.6" fill="#5AA9FF">IDLE-FREE LFP</text>
+          </svg>
+        </div>
+        <div class="sol-body">
+          <p class="eyebrow">Eco &amp; Cold-Chain</p>
+          <h3 data-i18n="sol.3t">캠핑카·무시동 콜드체인</h3>
+          <p data-i18n="sol.3d">탄소 절감용 무시동 냉동탑차 및 차량 시동·보조 결합형 LFP</p>
+          <button type="button" class="sol-link" data-act="inquiry:quote:sol-cold"><span data-i18n="sol.link">솔루션 문의</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. Partnership / B2B banner ============ -->
+<section class="cta" id="partner">
+  <div class="container reveal">
+    <p class="eyebrow center">PARTNERSHIP</p>
+    <h2 data-i18n="cta.title">코리아비티에스와 함께할<br>비즈니스 파트너를 찾습니다</h2>
+    <p data-i18n="cta.sub">맞춤형 배터리 팩 OEM/ODM 개발, 대량 납품 및 기술 상담을 지금 바로 시작해 보세요.</p>
+    <div class="cta-btns">
+      <button type="button" class="btn btn-primary" data-act="inquiry:quote"><span data-i18n="cta.p">기술·견적 문의하기</span>
+        <svg class="mv-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="btn btn-ghost" data-act="catalog"><span data-i18n="cta.s">전체 제품 보기</span></button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 8. Footer ============ -->
+<footer class="ft" id="company" data-spy="company">
+  <div class="container">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a href="#top" class="logo" aria-label="KOREA BTS">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#lgMark)"/><path d="M17.6 6.5 9.4 17.6h6.1l-1.6 7.9 8.7-11.6h-6.3z" fill="#fff"/></svg>
+          <span>KOREA <b>BTS</b></span>
+        </a>
+        <p data-i18n="ft.tag">대한민국을 선도하는 리튬인산철 배터리 솔루션 전문기업</p>
+        <div class="ft-contact">
+          <a href="tel:0269567074"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>02-6956-7074</a>
+          <a href="mailto:hanulkid@naver.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>hanulkid@naver.com</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-i18n="ft.c1">제품</h4>
+        <ul>
+          <li><button type="button" data-act="catalog:pack" data-i18n="ft.c1a">배터리 팩</button></li>
+          <li><button type="button" data-act="catalog:mobility" data-i18n="ft.c1b">모빌리티</button></li>
+          <li><button type="button" data-act="catalog:ups" data-i18n="ft.c1c">UPS·정류기</button></li>
+          <li><a href="#stepai" data-i18n="ft.c1d">Re-Use 시스템</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="ft.c2">솔루션</h4>
+        <ul>
+          <li><a href="#solutions" data-i18n="ft.c2a">모빌리티</a></li>
+          <li><a href="#showcase" data-i18n="ft.c2b">ESS·UPS</a></li>
+          <li><a href="#solutions" data-i18n="ft.c2c">무시동 콜드체인</a></li>
+          <li><a href="#stepai" data-i18n="ft.c2d">StepAI</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="ft.c3">지원</h4>
+        <ul>
+          <li><button type="button" data-act="inquiry:tech" data-i18n="ft.c3a">기술 문의</button></li>
+          <li><button type="button" data-act="inquiry:catalog" data-i18n="ft.c3b">카탈로그 요청</button></li>
+          <li><a href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B0%B1%EB%B2%94%EB%A1%9C577%EB%B2%88%EA%B8%B8%2020" target="_blank" rel="noopener" data-i18n="ft.c3c">오시는 길</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="ft.c4">회사</h4>
+        <ul>
+          <li><a href="https://www.koreabts.com/sub/company" target="_blank" rel="noopener" data-i18n="ft.c4a">회사소개</a></li>
+          <li><a href="https://www.koreabts.com/sub/ceo" target="_blank" rel="noopener" data-i18n="ft.c4b">CEO 인사말</a></li>
+          <li><a href="https://www.koreabts.com/sub/history" target="_blank" rel="noopener" data-i18n="ft.c4c">회사연혁</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-biz">
+      <p><span><em data-i18n="biz.name">(주)코리아비티에스</em></span><span><span data-i18n="biz.ceoK">대표</span>:&nbsp;<em data-i18n="biz.ceo">장중언</em></span><span><span data-i18n="biz.regK">사업자등록번호</span>:&nbsp;<em class="en">631-88-00985</em></span></p>
+      <p><span><span data-i18n="biz.addrK">주소</span>:&nbsp;<em data-i18n="biz.addr">(21449) 인천광역시 부평구 백범로 577번길 20 경인센터 223호</em></span></p>
+      <p><span>TEL:&nbsp;<em class="en">02-6956-7074</em></span><span>FAX:&nbsp;<em class="en">02-6956-7075</em></span><span>E-MAIL:&nbsp;<em class="en">hanulkid@naver.com</em></span></p>
+    </div>
+    <div class="ft-copy">
+      <span>Copyright © koreabts.co.kr All rights reserved.</span>
+      <span>KOREA BTS · LFP Battery &amp; BMS Solutions</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ Dialog: product detail ============ -->
+<dialog id="dlgProduct" aria-labelledby="pdName">
+  <div class="dlg-wrap">
+    <button type="button" class="dlg-x" data-close data-i18n-aria="common.close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="pd">
+      <div class="pd-vis"><span class="visual-tag" id="pdTag"></span><div class="stage" id="pdStage"></div></div>
+      <div class="pd-info">
+        <p class="eyebrow" id="pdCat"></p>
+        <h3 class="pd-name" id="pdName"></h3>
+        <p class="pd-sub" id="pdSub"></p>
+        <div class="pd-hl" id="pdHl"></div>
+        <dl class="spec" id="pdSpec"></dl>
+        <div class="pd-feat"><h4 id="pdFeatT"></h4><div class="tags" id="pdFeat"></div></div>
+        <div class="pd-act">
+          <button type="button" class="btn btn-primary" id="pdQuote"><span data-i18n="pd.quote">이 제품 견적 문의</span>
+            <svg class="mv-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="btn btn-line" id="pdCatalog" data-i18n="pd.catalog">카탈로그 요청</button>
+        </div>
+        <p class="pd-note" data-i18n="pd.note">사양은 제품 개선을 위해 예고 없이 변경될 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ Dialog: full catalog ============ -->
+<dialog id="dlgCatalog" class="lg" aria-labelledby="catTitle">
+  <div class="dlg-wrap">
+    <button type="button" class="dlg-x" data-close data-i18n-aria="common.close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="cat-head">
+      <p class="eyebrow">ALL PRODUCTS</p>
+      <h3 id="catTitle" data-i18n="cat.title">전체 제품</h3>
+      <p data-i18n="cat.sub">용도별로 필터링하고 카드를 선택해 상세 사양을 확인하세요.</p>
+      <div class="tabs" role="tablist" id="catTabs">
+        <button type="button" class="tab" role="tab" data-filter="all" aria-selected="true"><span data-i18n="cat.all">전체</span><i>16</i></button>
+        <button type="button" class="tab" role="tab" data-filter="pack" aria-selected="false"><span data-i18n="cat.pack">배터리 팩</span><i>8</i></button>
+        <button type="button" class="tab" role="tab" data-filter="mobility" aria-selected="false"><span data-i18n="cat.mobility">모빌리티</span><i>4</i></button>
+        <button type="button" class="tab" role="tab" data-filter="ups" aria-selected="false"><span data-i18n="cat.ups">UPS·정류기</span><i>4</i></button>
+      </div>
+    </div>
+    <div class="cat-grid" id="catGrid" role="tabpanel"></div>
+  </div>
+</dialog>
+
+<!-- ============ Dialog: B2B inquiry ============ -->
+<dialog id="dlgInquiry" class="md" aria-labelledby="iqTitle">
+  <div class="dlg-wrap">
+    <button type="button" class="dlg-x" data-close data-i18n-aria="common.close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="iq" id="iqFormWrap">
+      <div class="iq-head">
+        <p class="eyebrow">B2B INQUIRY</p>
+        <h3 id="iqTitle" data-i18n="iq.title">B2B 기술·견적 문의</h3>
+        <p data-i18n="iq.sub">제품 견적, OEM/ODM 개발, 기술 상담 등 필요한 내용을 남겨주세요. 확인 후 담당자가 연락드립니다.</p>
+      </div>
+      <form class="iq-form" id="iqForm" novalidate>
+        <div class="f full">
+          <span class="lbl" id="iqTypeLbl"><span data-i18n="iq.type">문의 유형</span><span class="req">*</span></span>
+          <div class="chips" role="radiogroup" aria-labelledby="iqTypeLbl">
+            <label class="chip"><input type="radio" name="type" value="quote" checked><span data-i18n="iq.t1">제품 견적</span></label>
+            <label class="chip"><input type="radio" name="type" value="oem"><span data-i18n="iq.t2">OEM/ODM 개발</span></label>
+            <label class="chip"><input type="radio" name="type" value="tech"><span data-i18n="iq.t3">기술 상담</span></label>
+            <label class="chip"><input type="radio" name="type" value="catalog"><span data-i18n="iq.t4">카탈로그 요청</span></label>
+            <label class="chip"><input type="radio" name="type" value="partner"><span data-i18n="iq.t5">파트너십</span></label>
+          </div>
+        </div>
+        <div class="f full">
+          <label for="iqInterest" data-i18n="iq.interest">관심 제품·분야</label>
+          <select id="iqInterest" name="interest"></select>
+        </div>
+        <div class="f">
+          <label for="iqCompany"><span data-i18n="iq.company">회사명</span><span class="req">*</span></label>
+          <input id="iqCompany" name="company" autocomplete="organization" required>
+          <span class="msg" data-i18n="iq.req">필수 항목입니다</span>
+        </div>
+        <div class="f">
+          <label for="iqName"><span data-i18n="iq.name">담당자명</span><span class="req">*</span></label>
+          <input id="iqName" name="name" autocomplete="name" required>
+          <span class="msg" data-i18n="iq.req">필수 항목입니다</span>
+        </div>
+        <div class="f">
+          <label for="iqPhone"><span data-i18n="iq.phone">연락처</span><span class="req">*</span></label>
+          <input id="iqPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required>
+          <span class="msg" data-i18n="iq.badPhone">올바른 연락처를 입력해 주세요</span>
+        </div>
+        <div class="f">
+          <label for="iqEmail"><span data-i18n="iq.email">이메일</span><span class="req">*</span></label>
+          <input id="iqEmail" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+          <span class="msg" data-i18n="iq.badEmail">올바른 이메일 형식이 아닙니다</span>
+        </div>
+        <div class="f full">
+          <label for="iqQty" data-i18n="iq.qty">예상 수량</label>
+          <select id="iqQty" name="qty">
+            <option value="" data-i18n="iq.qtyPh">선택 (선택사항)</option>
+            <option value="q1" data-i18n="iq.q1">1–10대</option>
+            <option value="q2" data-i18n="iq.q2">11–50대</option>
+            <option value="q3" data-i18n="iq.q3">51–200대</option>
+            <option value="q4" data-i18n="iq.q4">200대 이상</option>
+            <option value="q5" data-i18n="iq.q5">미정 / 협의</option>
+          </select>
+        </div>
+        <div class="f full">
+          <label for="iqMsg"><span data-i18n="iq.msg">문의 내용</span><span class="req">*</span></label>
+          <textarea id="iqMsg" name="message" rows="5" required data-i18n-ph="iq.msgPh" placeholder="적용 장비, 필요 전압·용량, 설치 환경, 일정 등을 알려주시면 더 정확한 상담이 가능합니다."></textarea>
+          <span class="msg" data-i18n="iq.req">필수 항목입니다</span>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="f full">
+          <label class="consent"><input type="checkbox" name="agree" id="iqAgree" required><span data-i18n="iq.agree">개인정보 수집·이용에 동의합니다. (수집 항목: 회사명·담당자명·연락처·이메일 / 이용 목적: 문의 상담 및 회신)</span></label>
+          <span class="msg" data-i18n="iq.needAgree">개인정보 수집·이용에 동의해 주세요</span>
+        </div>
+        <div class="iq-foot">
+          <p class="iq-direct"><b data-i18n="iq.direct">바로 연락하기</b><br><a href="tel:0269567074">02-6956-7074</a> · <a href="mailto:hanulkid@naver.com">hanulkid@naver.com</a></p>
+          <button type="submit" class="btn btn-primary" id="iqSubmit"><span data-i18n="iq.submit">문의 보내기</span>
+            <svg class="mv-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </form>
+    </div>
+    <div class="iq-done" id="iqDone" hidden>
+      <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3 id="iqDoneT" data-i18n="iq.doneT">문의 메일이 준비되었습니다</h3>
+      <p id="iqDoneD" data-i18n="iq.doneD">메일 앱에서 작성된 내용을 확인한 뒤 전송해 주세요. 메일 앱이 열리지 않으면 아래 연락처로 직접 문의해 주세요.</p>
+      <div class="contact"><a href="tel:0269567074">TEL 02-6956-7074</a><a href="mailto:hanulkid@naver.com">hanulkid@naver.com</a></div>
+      <div class="row">
+        <a class="btn btn-line" id="iqReopen" href="#" data-i18n="iq.reopen">메일 다시 열기</a>
+        <button type="button" class="btn btn-dark" id="iqNew" data-i18n="iq.new">새 문의 작성</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+
+/* =========================================================
+   Settings — edit here
+   ========================================================= */
+const CONFIG = {
+  email: 'hanulkid@naver.com',   // 문의 수신 메일
+  tel: '02-6956-7074',
+  // 폼 수신 서버 URL. 비워두면 방문자의 메일 앱으로 작성된 문의 메일을 엽니다.
+  // 값을 넣으면 JSON으로 POST 합니다 (예: 'https://api.koreabts.com/inquiry').
+  endpoint: '',
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('en-US');
+
+/* =========================================================
+   i18n
+   ========================================================= */
+const I18N = {
+ko: {
+  'meta.title': 'KOREA BTS — 리튬인산철(LFP) 배터리 · BMS 솔루션 전문기업',
+  'meta.desc': '고성능 BMS부터 ESS/UPS, 산업용 모빌리티, 화재 감지 및 Re-Use 시스템까지 — 코리아비티에스가 완성하는 통합 LFP 전력 아키텍처.',
+  'a11y.skip': '본문 바로가기',
+  'nav.home': '홈', 'nav.products': '제품소개', 'nav.solutions': '솔루션', 'nav.stepai': 'StepAI', 'nav.company': '회사소개', 'nav.contact': '문의하기',
+  'hdr.cta': '상담 문의', 'hdr.menu': '메뉴', 'common.close': '닫기',
+  'hero.title': '전 산업을 아우르는<br>리튬인산철 배터리 솔루션',
+  'hero.sub': '고성능 BMS부터 ESS/UPS, 산업용 모빌리티, 화재 감지 및 Re-Use 시스템까지 — 코리아비티에스가 완성하는 통합 전력 아키텍처.',
+  'hero.cta': '자세히 보기', 'hero.as': 'A/S 2년',
+  'strip.title': '전 제품 라인업', 'strip.sub': '16개 모델 · 카드를 선택하면 상세 사양을 확인할 수 있습니다', 'strip.all': '전체 제품 보기',
+  'sc1.title': '고용량·고전압<br>모듈형 배터리 시스템',
+  'sc1.desc': '자체 개발한 모듈형 아키텍처로 산업용 ESS, UPS 및 정류기 환경에 최적화된 안정적인 전력을 공급합니다.',
+  'sc1.btn': 'ESS/UPS 솔루션 보기', 'sc1.s1': 'UPS 모듈 전압 범위', 'sc1.s2v': '10–15년', 'sc1.s2': 'LFP UPS 기대 수명', 'sc1.s3': '납축전지 대비 공간·중량 절감',
+  'sc1.ref': '국내 최초 대용량 UPS 배터리 시스템 납품 — 철도공사 · 서울교통공사 · POSCO',
+  'sc2.title': '산업용 모빌리티·특수차량<br>통합 LFP 시스템',
+  'sc2.desc': '청소차, 지게차, 골프카트, 캠핑카부터 무시동 콜드체인까지 — 현장에 맞춘 고효율 배터리 팩을 설계합니다.',
+  'sc2.btn': '모빌리티 제품 보기', 'sc2.s1': '시스템 전압', 'sc2.s2': '최대 팩 용량', 'sc2.s3': '연속 충·방전 전류 (BMS)',
+  'sc2.apps': '청소차|지게차|골프카트|고소작업대|캠핑카|냉동탑차',
+  'adv.title': '핵심 기술력', 'adv.sub': '안전하고 합리적인 LFP 배터리 기술로 산업 현장의 전력 기준을 높입니다.',
+  'adv.1t': '최고 수준의 BMS', 'adv.1d': '정밀 셀 밸런싱 및 지능형 전력 관리', 'adv.1g': '과충전|과방전|과전류|과온도|단락 보호',
+  'adv.2t': '화재 감지 및 제어', 'adv.2d': '다중 안전 보호 설계와 열폭주 선제 대응', 'adv.2g': '모듈별 퓨즈|소화장치|비상정지 스위치',
+  'adv.3t': '모듈형 확장 설계', 'adv.3d': '고용량·고전압 맞춤형 시스템 구성', 'adv.3g': '48–380V|19" 랙 3U·4U|주문 설계',
+  'adv.4t': '친환경 Re-Use & StepAI', 'adv.4d': '자원 순환 배터리 및 AI 기반 수명 예측', 'adv.4g': 'SOH·내부저항 측정|Re-Use 배터리|AI 수명 예측',
+  'sol.title': '3대 핵심 적용 분야', 'sol.sub': '설계부터 납품, 유지보수까지 산업별 맞춤형 원스톱 LFP 에너지 아키텍처를 제공합니다.',
+  'sol.1t': '산업용 모빌리티', 'sol.1d': '청소차, 골프카트, 지게차, 고소작업대용 고출력 배터리 시스템',
+  'sol.2t': '에너지 저장 및 비상전원', 'sol.2d': '모듈형 ESS, UPS BPU 및 정류기용 무정전 전력 인프라',
+  'sol.3t': '캠핑카·무시동 콜드체인', 'sol.3d': '탄소 절감용 무시동 냉동탑차 및 차량 시동·보조 결합형 LFP',
+  'sol.link': '솔루션 문의',
+  'cta.title': '코리아비티에스와 함께할<br>비즈니스 파트너를 찾습니다',
+  'cta.sub': '맞춤형 배터리 팩 OEM/ODM 개발, 대량 납품 및 기술 상담을 지금 바로 시작해 보세요.',
+  'cta.p': '기술·견적 문의하기', 'cta.s': '전체 제품 보기',
+  'ft.tag': '대한민국을 선도하는 리튬인산철 배터리 솔루션 전문기업',
+  'ft.c1': '제품', 'ft.c1a': '배터리 팩', 'ft.c1b': '모빌리티', 'ft.c1c': 'UPS·정류기', 'ft.c1d': 'Re-Use 시스템',
+  'ft.c2': '솔루션', 'ft.c2a': '모빌리티', 'ft.c2b': 'ESS·UPS', 'ft.c2c': '무시동 콜드체인', 'ft.c2d': 'StepAI',
+  'ft.c3': '지원', 'ft.c3a': '기술 문의', 'ft.c3b': '카탈로그 요청', 'ft.c3c': '오시는 길',
+  'ft.c4': '회사', 'ft.c4a': '회사소개', 'ft.c4b': 'CEO 인사말', 'ft.c4c': '회사연혁',
+  'biz.name': '(주)코리아비티에스', 'biz.ceoK': '대표', 'biz.ceo': '장중언', 'biz.regK': '사업자등록번호', 'biz.addrK': '주소',
+  'biz.addr': '(21449) 인천광역시 부평구 백범로 577번길 20 경인센터 223호',
+  'pd.lfp': '리튬인산철 배터리', 'pd.mod': '모듈형 리튬인산철 배터리', 'pd.upsM': 'UPS용 배터리 모듈', 'pd.upsB': 'UPS용 BPU', 'pd.recM': '정류기용 배터리 모듈', 'pd.recB': '정류기용 BPU',
+  'pd.cap': '배터리 용량', 'pd.cont': '연속 충·방전', 'pd.weight': '중량', 'pd.volt': '전압 범위', 'pd.capR': '용량 범위', 'pd.form': '19" 랙 규격', 'pd.out': '출력 용량', 'pd.comm': '통신',
+  'sp.cfg': '셀 구성', 'sp.nom': '공칭 전압', 'sp.capacity': '용량', 'sp.chgV': '충전 전압', 'sp.chgI': '표준 충전 전류', 'sp.maxI': '최대 연속 충·방전 전류',
+  'sp.temp': '작동 온도', 'sp.tempV': '충전 0~55℃ / 방전 -20~60℃', 'sp.size': '크기 (L×W×H)', 'sp.wt': '중량', 'sp.cell': '셀 타입', 'sp.comp': '구성', 'sp.form': '크기',
+  'sp.as': 'A/S 기간', 'sp.asV': '2년', 'sp.app': '적용 분야', 'sp.cert': '인증', 'sp.out': '출력 용량', 'sp.comm': '통신', 'sp.volt': '전압', 'sp.capR': '용량',
+  'app.camp': '캠핑카 · 레저 차량', 'app.mob': '골프카트 · 청소차 · 지게차', 'app.ups': 'UPS · 비상 전원', 'app.rec': '정류기 직류 백업 전원',
+  'comp.upsM': '배터리, Slave BMS, 퓨즈, 터미널, 통신 커넥터, 온도센서, 소화장치',
+  'comp.recM': '배터리 모듈, Slave BMS, 퓨즈, 구조물, 전면 부착 터미널',
+  'comp.bpu': 'Master BMS, DC-DC 컨버터, Relay, Fuse, LCD, Diode 모듈, 전류·온도센서, 전원·비상정지 스위치, 입·출력 단자대',
+  'pd.bms': '고성능 BMS 탑재', 'bms.list': '과충전 보호|과방전 보호|과전류 보호|과온도 보호|셀 밸런싱|단락 보호',
+  'pd.features': '주요 특징',
+  'feat.bpu': 'LCD 디스플레이|TCP/IP 통신|GUI 프로그램 제공|대용량 Relay|SOH·내부저항 측정|대용량 퓨즈 & 비상정지 스위치',
+  'feat.mod': '다양한 전압대와 용량|이중 안전설계 (모듈별 퓨즈)|KS C IEC 62619 & 62620 인증',
+  'pd.quote': '이 제품 견적 문의', 'pd.catalog': '카탈로그 요청', 'pd.note': '사양은 제품 개선을 위해 예고 없이 변경될 수 있습니다.', 'pd.view': '상세 보기',
+  'cat.title': '전체 제품', 'cat.sub': '용도별로 필터링하고 카드를 선택해 상세 사양을 확인하세요.', 'cat.all': '전체', 'cat.pack': '배터리 팩', 'cat.mobility': '모빌리티', 'cat.ups': 'UPS·정류기',
+  'iq.title': 'B2B 기술·견적 문의', 'iq.sub': '제품 견적, OEM/ODM 개발, 기술 상담 등 필요한 내용을 남겨주세요. 확인 후 담당자가 연락드립니다.',
+  'iq.type': '문의 유형', 'iq.t1': '제품 견적', 'iq.t2': 'OEM/ODM 개발', 'iq.t3': '기술 상담', 'iq.t4': '카탈로그 요청', 'iq.t5': '파트너십',
+  'iq.interest': '관심 제품·분야', 'iq.interestPh': '선택해 주세요 (선택사항)', 'iq.grpS': '솔루션', 'iq.grpP': '배터리 팩', 'iq.grpM': '모빌리티', 'iq.grpU': 'UPS·정류기',
+  'iq.sol-mobility': '산업용 모빌리티', 'iq.sol-ess': 'ESS · UPS · 정류기', 'iq.sol-cold': '캠핑카 · 무시동 콜드체인', 'iq.sol-custom': '기타 / 맞춤 개발',
+  'iq.company': '회사명', 'iq.name': '담당자명', 'iq.phone': '연락처', 'iq.email': '이메일',
+  'iq.qty': '예상 수량', 'iq.qtyPh': '선택 (선택사항)', 'iq.q1': '1–10대', 'iq.q2': '11–50대', 'iq.q3': '51–200대', 'iq.q4': '200대 이상', 'iq.q5': '미정 / 협의',
+  'iq.msg': '문의 내용', 'iq.msgPh': '적용 장비, 필요 전압·용량, 설치 환경, 일정 등을 알려주시면 더 정확한 상담이 가능합니다.',
+  'iq.agree': '개인정보 수집·이용에 동의합니다. (수집 항목: 회사명·담당자명·연락처·이메일 / 이용 목적: 문의 상담 및 회신)',
+  'iq.submit': '문의 보내기', 'iq.sending': '전송 중…', 'iq.direct': '바로 연락하기',
+  'iq.req': '필수 항목입니다', 'iq.badEmail': '올바른 이메일 형식이 아닙니다', 'iq.badPhone': '올바른 연락처를 입력해 주세요', 'iq.needAgree': '개인정보 수집·이용에 동의해 주세요',
+  'iq.doneT': '문의 메일이 준비되었습니다', 'iq.doneD': '메일 앱에서 작성된 내용을 확인한 뒤 전송해 주세요. 메일 앱이 열리지 않으면 아래 연락처로 직접 문의해 주세요.',
+  'iq.sentT': '문의가 접수되었습니다', 'iq.sentD': '담당자가 내용을 확인한 뒤 연락드리겠습니다.',
+  'iq.failT': '전송하지 못했습니다', 'iq.failD': '일시적인 오류입니다. 잠시 후 다시 시도하시거나 아래 연락처로 직접 문의해 주세요.',
+  'iq.reopen': '메일 다시 열기', 'iq.new': '새 문의 작성', 'iq.subject': '웹사이트 문의',
+},
+en: {
+  'meta.title': 'KOREA BTS — LFP Battery & BMS Solutions',
+  'meta.desc': 'From high-performance BMS to ESS/UPS, industrial mobility, fire detection and Re-Use systems — an integrated LFP power architecture by KOREA BTS.',
+  'a11y.skip': 'Skip to content',
+  'nav.home': 'Home', 'nav.products': 'Products', 'nav.solutions': 'Solutions', 'nav.stepai': 'StepAI', 'nav.company': 'Company', 'nav.contact': 'Contact',
+  'hdr.cta': 'Contact Sales', 'hdr.menu': 'Menu', 'common.close': 'Close',
+  'hero.title': 'LFP Battery Solutions<br>for Every Industry',
+  'hero.sub': 'From high-performance BMS to ESS/UPS, industrial mobility, fire detection and Re-Use systems — an integrated power architecture, engineered by KOREA BTS.',
+  'hero.cta': 'Learn more', 'hero.as': '2-Year A/S',
+  'strip.title': 'Full Product Lineup', 'strip.sub': '16 models · Select a card to see detailed specifications', 'strip.all': 'View all products',
+  'sc1.title': 'High-Capacity, High-Voltage<br>Modular Battery Systems',
+  'sc1.desc': 'Our in-house modular architecture delivers stable power optimized for industrial ESS, UPS and rectifier environments.',
+  'sc1.btn': 'Explore ESS/UPS', 'sc1.s1': 'UPS module voltage range', 'sc1.s2v': '10–15 yrs', 'sc1.s2': 'Expected LFP UPS service life', 'sc1.s3': 'Less space & weight vs. lead-acid',
+  'sc1.ref': 'Korea’s first large-scale LFP UPS battery deliveries — Korea Railroad · Seoul Metro · POSCO',
+  'sc2.title': 'Integrated LFP Systems for<br>Industrial & Special Vehicles',
+  'sc2.desc': 'From sweepers, forklifts, golf carts and campers to idle-free cold chain — we design high-efficiency battery packs built for the field.',
+  'sc2.btn': 'View mobility products', 'sc2.s1': 'System voltage', 'sc2.s2': 'Max pack capacity', 'sc2.s3': 'Continuous current (BMS)',
+  'sc2.apps': 'Sweepers|Forklifts|Golf carts|Aerial work platforms|Campers|Reefer trucks',
+  'adv.title': 'Core Technology', 'adv.sub': 'Safe, cost-effective LFP technology that raises the power standard for industry.',
+  'adv.1t': 'Best-in-Class BMS', 'adv.1d': 'Precision cell balancing and intelligent power management', 'adv.1g': 'Overcharge|Over-discharge|Overcurrent|Over-temperature|Short-circuit',
+  'adv.2t': 'Fire Detection & Control', 'adv.2d': 'Multi-layer safety design with proactive thermal-runaway response', 'adv.2g': 'Per-module fuses|Fire suppression|Emergency stop',
+  'adv.3t': 'Modular, Scalable Design', 'adv.3d': 'Custom high-capacity, high-voltage system configurations', 'adv.3g': '48–380V|19" rack 3U·4U|Built to order',
+  'adv.4t': 'Eco Re-Use & StepAI', 'adv.4d': 'Circular battery reuse and AI-based lifetime prediction', 'adv.4g': 'SOH & internal resistance|Re-Use batteries|AI life prediction',
+  'sol.title': 'Three Core Applications', 'sol.sub': 'One-stop, industry-specific LFP energy architecture — from design and delivery to maintenance.',
+  'sol.1t': 'Power for Industrial Vehicles', 'sol.1d': 'High-output battery systems for sweepers, golf carts, forklifts and aerial work platforms',
+  'sol.2t': 'Energy Storage & Backup Power', 'sol.2d': 'Uninterruptible power infrastructure with modular ESS, UPS BPUs and rectifier batteries',
+  'sol.3t': 'Campers & Idle-Free Cold Chain', 'sol.3d': 'Idle-free reefer trucks for lower emissions, plus combined LFP start & auxiliary power',
+  'sol.link': 'Solution inquiry',
+  'cta.title': 'Looking for Business Partners<br>to Grow with KOREA BTS',
+  'cta.sub': 'Start custom battery pack OEM/ODM development, volume supply and technical consultation today.',
+  'cta.p': 'Request a Quote', 'cta.s': 'View all products',
+  'ft.tag': 'Korea’s leading LFP battery solutions company',
+  'ft.c1': 'Products', 'ft.c1a': 'Battery Packs', 'ft.c1b': 'Mobility', 'ft.c1c': 'UPS · Rectifier', 'ft.c1d': 'Re-Use Systems',
+  'ft.c2': 'Solutions', 'ft.c2a': 'Mobility', 'ft.c2b': 'ESS · UPS', 'ft.c2c': 'Idle-free Cold Chain', 'ft.c2d': 'StepAI',
+  'ft.c3': 'Support', 'ft.c3a': 'Technical Inquiry', 'ft.c3b': 'Request Catalog', 'ft.c3c': 'Directions',
+  'ft.c4': 'Company', 'ft.c4a': 'About Us', 'ft.c4b': 'CEO Message', 'ft.c4c': 'History',
+  'biz.name': 'Korea BTS Co., Ltd.', 'biz.ceoK': 'CEO', 'biz.ceo': 'Roberts Jang', 'biz.regK': 'Business Reg. No.', 'biz.addrK': 'Address',
+  'biz.addr': 'Room 223, Gyeongin Center, 20 Baekbeom-ro 577beon-gil, Bupyeong-gu, Incheon 21449, Korea',
+  'pd.lfp': 'LiFePO4 Battery', 'pd.mod': 'Modular LiFePO4 Battery', 'pd.upsM': 'Battery Module for UPS', 'pd.upsB': 'BPU for UPS', 'pd.recM': 'Battery Module for Rectifiers', 'pd.recB': 'BPU for Rectifiers',
+  'pd.cap': 'Capacity', 'pd.cont': 'Continuous', 'pd.weight': 'Weight', 'pd.volt': 'Voltage range', 'pd.capR': 'Capacity range', 'pd.form': '19" rack', 'pd.out': 'Output', 'pd.comm': 'Communication',
+  'sp.cfg': 'Pack config.', 'sp.nom': 'Nominal voltage', 'sp.capacity': 'Capacity', 'sp.chgV': 'Charging voltage', 'sp.chgI': 'Nominal charge current', 'sp.maxI': 'Max. continuous charge/discharge',
+  'sp.temp': 'Operating temp.', 'sp.tempV': 'Charge 0~55℃ / Discharge -20~60℃', 'sp.size': 'Size (L×W×H)', 'sp.wt': 'Weight', 'sp.cell': 'Cell type', 'sp.comp': 'Components', 'sp.form': 'Size',
+  'sp.as': 'A/S period', 'sp.asV': '2 years', 'sp.app': 'Applications', 'sp.cert': 'Certification', 'sp.out': 'Output current', 'sp.comm': 'Communication', 'sp.volt': 'Voltage', 'sp.capR': 'Capacity',
+  'app.camp': 'Campers · Leisure vehicles', 'app.mob': 'Golf carts · Sweepers · Forklifts', 'app.ups': 'UPS · Emergency power', 'app.rec': 'Rectifier DC backup power',
+  'comp.upsM': 'Battery, slave BMS, fuse, terminals, comms connector, temperature sensor, fire suppressor',
+  'comp.recM': 'Battery module, slave BMS, fuse, structure, front-mounted terminals',
+  'comp.bpu': 'Master BMS, DC-DC converter, relay, fuse, LCD, diode module, current & temperature sensors, power & E-stop switches, I/O terminal block',
+  'pd.bms': 'High-performance BMS', 'bms.list': 'Overcharge|Over-discharge|Overcurrent|Over-temperature|Cell balancing|Short-circuit',
+  'pd.features': 'Key features',
+  'feat.bpu': 'LCD display|TCP/IP communication|GUI software|High-capacity relay|SOH & internal resistance|High-capacity fuse & E-stop',
+  'feat.mod': 'Wide voltage & capacity range|Dual safety (per-module fuse)|KS C IEC 62619 & 62620 certified',
+  'pd.quote': 'Request a quote', 'pd.catalog': 'Request catalog', 'pd.note': 'Specifications are subject to change without notice for product improvement.', 'pd.view': 'View details',
+  'cat.title': 'All Products', 'cat.sub': 'Filter by application and select a card for detailed specifications.', 'cat.all': 'All', 'cat.pack': 'Battery Packs', 'cat.mobility': 'Mobility', 'cat.ups': 'UPS · Rectifier',
+  'iq.title': 'B2B Technical & Quote Inquiry', 'iq.sub': 'Quotes, OEM/ODM development, technical consultation — tell us what you need and our team will get back to you.',
+  'iq.type': 'Inquiry type', 'iq.t1': 'Quote', 'iq.t2': 'OEM/ODM', 'iq.t3': 'Technical', 'iq.t4': 'Catalog', 'iq.t5': 'Partnership',
+  'iq.interest': 'Product / application of interest', 'iq.interestPh': 'Please select (optional)', 'iq.grpS': 'Solutions', 'iq.grpP': 'Battery Packs', 'iq.grpM': 'Mobility', 'iq.grpU': 'UPS · Rectifier',
+  'iq.sol-mobility': 'Industrial mobility', 'iq.sol-ess': 'ESS · UPS · Rectifier', 'iq.sol-cold': 'Campers · Idle-free cold chain', 'iq.sol-custom': 'Other / custom development',
+  'iq.company': 'Company', 'iq.name': 'Contact name', 'iq.phone': 'Phone', 'iq.email': 'Email',
+  'iq.qty': 'Estimated quantity', 'iq.qtyPh': 'Select (optional)', 'iq.q1': '1–10 units', 'iq.q2': '11–50 units', 'iq.q3': '51–200 units', 'iq.q4': '200+ units', 'iq.q5': 'TBD',
+  'iq.msg': 'Message', 'iq.msgPh': 'Tell us the equipment, required voltage/capacity, installation environment and timeline for a more accurate answer.',
+  'iq.agree': 'I agree to the collection and use of my personal information (company, name, phone, email) to respond to this inquiry.',
+  'iq.submit': 'Send inquiry', 'iq.sending': 'Sending…', 'iq.direct': 'Contact us directly',
+  'iq.req': 'This field is required', 'iq.badEmail': 'Please enter a valid email address', 'iq.badPhone': 'Please enter a valid phone number', 'iq.needAgree': 'Please agree to continue',
+  'iq.doneT': 'Your inquiry email is ready', 'iq.doneD': 'Review and send the pre-filled email in your mail app. If it didn’t open, contact us directly below.',
+  'iq.sentT': 'Inquiry received', 'iq.sentD': 'Our team will review it and get back to you shortly.',
+  'iq.failT': 'Couldn’t send your inquiry', 'iq.failD': 'Please try again in a moment, or contact us directly below.',
+  'iq.reopen': 'Open email again', 'iq.new': 'New inquiry', 'iq.subject': 'Website inquiry',
+},
+zh: {
+  'meta.title': 'KOREA BTS — 磷酸铁锂(LFP)电池 · BMS解决方案',
+  'meta.desc': '从高性能BMS到ESS/UPS、工业移动设备、火灾探测及Re-Use系统——KOREA BTS 打造一体化LFP电力架构。',
+  'a11y.skip': '跳至正文',
+  'nav.home': '首页', 'nav.products': '产品', 'nav.solutions': '解决方案', 'nav.stepai': 'StepAI', 'nav.company': '关于我们', 'nav.contact': '联系我们',
+  'hdr.cta': '咨询洽谈', 'hdr.menu': '菜单', 'common.close': '关闭',
+  'hero.title': '覆盖全行业的<br>磷酸铁锂电池解决方案',
+  'hero.sub': '从高性能BMS到ESS/UPS、工业移动设备、火灾探测及Re-Use系统——KOREA BTS 打造一体化电力架构。',
+  'hero.cta': '了解更多', 'hero.as': '2年售后',
+  'strip.title': '全系产品', 'strip.sub': '16款型号 · 点击卡片查看详细规格', 'strip.all': '查看全部产品',
+  'sc1.title': '大容量·高电压<br>模块化电池系统',
+  'sc1.desc': '自主研发的模块化架构，为工业ESS、UPS及整流器环境提供稳定可靠的电力。',
+  'sc1.btn': '查看ESS/UPS方案', 'sc1.s1': 'UPS模块电压范围', 'sc1.s2v': '10–15年', 'sc1.s2': 'LFP UPS预期寿命', 'sc1.s3': '较铅酸电池节省空间与重量',
+  'sc1.ref': '韩国首个大容量UPS电池系统供货业绩 — 韩国铁道公社 · 首尔交通公社 · POSCO',
+  'sc2.title': '工业移动设备·特种车辆<br>一体化LFP系统',
+  'sc2.desc': '从清扫车、叉车、高尔夫球车、房车到免怠速冷链——为现场量身设计高效电池组。',
+  'sc2.btn': '查看移动设备产品', 'sc2.s1': '系统电压', 'sc2.s2': '单包最大容量', 'sc2.s3': '持续充放电电流 (BMS)',
+  'sc2.apps': '清扫车|叉车|高尔夫球车|高空作业平台|房车|冷藏车',
+  'adv.title': '核心技术', 'adv.sub': '以安全、经济的LFP电池技术，提升工业现场的电力标准。',
+  'adv.1t': '顶级BMS技术', 'adv.1d': '精密电芯均衡与智能电源管理', 'adv.1g': '过充|过放|过流|过温|短路保护',
+  'adv.2t': '火灾探测与控制', 'adv.2d': '多重安全保护设计，主动应对热失控', 'adv.2g': '模块独立熔断器|灭火装置|紧急停止开关',
+  'adv.3t': '模块化扩展设计', 'adv.3d': '大容量·高电压定制化系统配置', 'adv.3g': '48–380V|19" 机架 3U·4U|按需定制',
+  'adv.4t': '环保Re-Use与StepAI', 'adv.4d': '资源循环电池与基于AI的寿命预测', 'adv.4g': 'SOH·内阻测量|Re-Use电池|AI寿命预测',
+  'sol.title': '三大核心应用领域', 'sol.sub': '从设计、交付到运维，提供面向各行业的一站式LFP能源架构。',
+  'sol.1t': '工业移动设备动力', 'sol.1d': '适用于清扫车、高尔夫球车、叉车、高空作业平台的高输出电池系统',
+  'sol.2t': '储能与应急电源', 'sol.2d': '模块化ESS、UPS BPU及整流器用不间断电力基础设施',
+  'sol.3t': '房车·免怠速冷链', 'sol.3d': '减碳免怠速冷藏车，以及车辆启动与辅助电源一体化LFP',
+  'sol.link': '方案咨询',
+  'cta.title': '诚邀合作伙伴<br>与 KOREA BTS 共创未来',
+  'cta.sub': '定制电池组OEM/ODM开发、批量供货与技术咨询，现在即可开始。',
+  'cta.p': '技术·报价咨询', 'cta.s': '查看全部产品',
+  'ft.tag': '引领韩国的磷酸铁锂电池解决方案专业企业',
+  'ft.c1': '产品', 'ft.c1a': '电池组', 'ft.c1b': '移动设备', 'ft.c1c': 'UPS·整流器', 'ft.c1d': 'Re-Use系统',
+  'ft.c2': '解决方案', 'ft.c2a': '移动设备', 'ft.c2b': 'ESS·UPS', 'ft.c2c': '免怠速冷链', 'ft.c2d': 'StepAI',
+  'ft.c3': '支持', 'ft.c3a': '技术咨询', 'ft.c3b': '索取产品目录', 'ft.c3c': '交通指南',
+  'ft.c4': '公司', 'ft.c4a': '公司介绍', 'ft.c4b': 'CEO致辞', 'ft.c4c': '发展历程',
+  'biz.name': 'Korea BTS Co., Ltd.', 'biz.ceoK': '代表', 'biz.ceo': 'Roberts Jang', 'biz.regK': '营业执照号', 'biz.addrK': '地址',
+  'biz.addr': 'Room 223, Gyeongin Center, 20 Baekbeom-ro 577beon-gil, Bupyeong-gu, Incheon 21449, Korea',
+  'pd.lfp': '磷酸铁锂电池', 'pd.mod': '模块化磷酸铁锂电池', 'pd.upsM': 'UPS用电池模块', 'pd.upsB': 'UPS用BPU', 'pd.recM': '整流器用电池模块', 'pd.recB': '整流器用BPU',
+  'pd.cap': '电池容量', 'pd.cont': '持续充放电', 'pd.weight': '重量', 'pd.volt': '电压范围', 'pd.capR': '容量范围', 'pd.form': '19" 机架', 'pd.out': '输出容量', 'pd.comm': '通信',
+  'sp.cfg': '电池组配置', 'sp.nom': '标称电压', 'sp.capacity': '容量', 'sp.chgV': '充电电压', 'sp.chgI': '标准充电电流', 'sp.maxI': '最大持续充放电电流',
+  'sp.temp': '工作温度', 'sp.tempV': '充电 0~55℃ / 放电 -20~60℃', 'sp.size': '尺寸 (长×宽×高)', 'sp.wt': '重量', 'sp.cell': '电芯类型', 'sp.comp': '构成', 'sp.form': '尺寸',
+  'sp.as': '售后期限', 'sp.asV': '2年', 'sp.app': '应用领域', 'sp.cert': '认证', 'sp.out': '输出容量', 'sp.comm': '通信', 'sp.volt': '电压', 'sp.capR': '容量',
+  'app.camp': '房车 · 休闲车辆', 'app.mob': '高尔夫球车 · 清扫车 · 叉车', 'app.ups': 'UPS · 应急电源', 'app.rec': '整流器直流备用电源',
+  'comp.upsM': '电池、从控BMS、熔断器、端子、通信连接器、温度传感器、灭火装置',
+  'comp.recM': '电池模块、从控BMS、熔断器、结构件、前置端子',
+  'comp.bpu': '主控BMS、DC-DC转换器、继电器、熔断器、LCD、二极管模块、电流·温度传感器、电源·急停开关、输入输出端子排',
+  'pd.bms': '搭载高性能BMS', 'bms.list': '过充保护|过放保护|过流保护|过温保护|电芯均衡|短路保护',
+  'pd.features': '主要特点',
+  'feat.bpu': 'LCD显示屏|TCP/IP通信|提供GUI软件|大容量继电器|SOH·内阻测量|大容量熔断器与急停开关',
+  'feat.mod': '多种电压与容量|双重安全设计（模块独立熔断器）|KS C IEC 62619 & 62620认证',
+  'pd.quote': '咨询此产品报价', 'pd.catalog': '索取产品目录', 'pd.note': '为改进产品，规格如有变更恕不另行通知。', 'pd.view': '查看详情',
+  'cat.title': '全部产品', 'cat.sub': '按用途筛选，点击卡片查看详细规格。', 'cat.all': '全部', 'cat.pack': '电池组', 'cat.mobility': '移动设备', 'cat.ups': 'UPS·整流器',
+  'iq.title': 'B2B 技术·报价咨询', 'iq.sub': '产品报价、OEM/ODM开发、技术咨询等，请留下您的需求，我们将尽快与您联系。',
+  'iq.type': '咨询类型', 'iq.t1': '产品报价', 'iq.t2': 'OEM/ODM开发', 'iq.t3': '技术咨询', 'iq.t4': '索取目录', 'iq.t5': '合作伙伴',
+  'iq.interest': '关注的产品·领域', 'iq.interestPh': '请选择（选填）', 'iq.grpS': '解决方案', 'iq.grpP': '电池组', 'iq.grpM': '移动设备', 'iq.grpU': 'UPS·整流器',
+  'iq.sol-mobility': '工业移动设备', 'iq.sol-ess': 'ESS · UPS · 整流器', 'iq.sol-cold': '房车 · 免怠速冷链', 'iq.sol-custom': '其他 / 定制开发',
+  'iq.company': '公司名称', 'iq.name': '联系人', 'iq.phone': '联系电话', 'iq.email': '电子邮箱',
+  'iq.qty': '预计数量', 'iq.qtyPh': '请选择（选填）', 'iq.q1': '1–10台', 'iq.q2': '11–50台', 'iq.q3': '51–200台', 'iq.q4': '200台以上', 'iq.q5': '待定 / 面议',
+  'iq.msg': '咨询内容', 'iq.msgPh': '请告知应用设备、所需电压·容量、安装环境及时间计划，以便我们提供更准确的方案。',
+  'iq.agree': '我同意收集和使用个人信息（公司名称、联系人、电话、邮箱），用于回复本次咨询。',
+  'iq.submit': '提交咨询', 'iq.sending': '发送中…', 'iq.direct': '直接联系',
+  'iq.req': '此项为必填项', 'iq.badEmail': '请输入有效的邮箱地址', 'iq.badPhone': '请输入有效的联系电话', 'iq.needAgree': '请同意个人信息收集与使用',
+  'iq.doneT': '咨询邮件已生成', 'iq.doneD': '请在邮件应用中确认内容后发送。若邮件应用未打开，请通过以下方式直接联系我们。',
+  'iq.sentT': '咨询已提交', 'iq.sentD': '我们的工作人员确认后将尽快与您联系。',
+  'iq.failT': '提交失败', 'iq.failD': '请稍后重试，或通过以下方式直接联系我们。',
+  'iq.reopen': '重新打开邮件', 'iq.new': '新建咨询', 'iq.subject': '网站咨询',
+},
+};
+const LANGS = { ko: 'ko', en: 'en', zh: 'zh-CN' };
+let lang = 'ko';
+const t = k => (I18N[lang] && I18N[lang][k]) ?? I18N.ko[k] ?? k;
+const tl = k => t(k).split('|');
+
+/* =========================================================
+   Product data (spec values from KOREA BTS product sheets)
+   Add  img:'images/xxx.png'  to any product to show a real photo
+   instead of the generated isometric drawing.
+   ========================================================= */
+const PRODUCTS = [
+  { id:'BTS-M12228', cat:'pack', type:'modular', cls:12, v:12.8, ah:228, wh:2918,  cfg:'4S1P', ichg:45,  imax:100, size:'410 × 265 × 298',      dims:[410,265,298], kg:33 },
+  { id:'BTS-12228',  cat:'pack', cls:12, v:12.8, ah:230, wh:2944,  cfg:'4S1P', ichg:45,  imax:100, size:'320(345) × 190 × 265', dims:[345,190,265], kg:23 },
+  { id:'BTS-1230',   cat:'pack', cls:12, v:12.8, ah:300, wh:3840,  cfg:'4S1P', ichg:60,  imax:200, size:'360(395) × 190 × 265', dims:[395,190,265], kg:30 },
+  { id:'BTS-1245',   cat:'pack', cls:12, v:12.8, ah:460, wh:5888,  cfg:'4S1P', ichg:90,  imax:300, size:'400(435) × 230 × 265', dims:[435,230,265], kg:43 },
+  { id:'BTS-1260',   cat:'pack', cls:12, v:12.8, ah:600, wh:7680,  cfg:'4S2P', ichg:120, imax:300, size:'420(456) × 305 × 265', dims:[456,305,265], kg:59 },
+  { id:'BTS-1260B',  cat:'pack', cls:12, v:12.8, ah:600, wh:7680,  cfg:'4S2P', ichg:120, imax:300, size:'750(785) × 160 × 265', dims:[785,160,265], kg:59 },
+  { id:'BTS-1290',   cat:'pack', cls:12, v:12.8, ah:900, wh:11520, cfg:'4S3P', ichg:180, imax:300, size:'420(455) × 520 × 265', dims:[455,520,265], kg:84 },
+  { id:'BTS-1290B',  cat:'pack', cls:12, v:12.8, ah:900, wh:11520, cfg:'4S3P', ichg:180, imax:300, size:'750 × 240 × 265(300)', dims:[750,240,265], kg:84 },
+  { id:'BTS-2410C',  cat:'mobility', cls:24, v:25.6, ah:105, wh:2688, cfg:'8S1P',  ichg:100, imax:200, size:'260(295) × 310 × 240', dims:[295,310,240], kg:23 },
+  { id:'BTS-24228C', cat:'mobility', cls:24, v:25.6, ah:230, wh:5888, cfg:'8S1P',  ichg:100, imax:200, size:'400(435) × 230 × 275', dims:[435,230,275], kg:39 },
+  { id:'BTS-2430B',  cat:'mobility', cls:24, v:25.6, ah:300, wh:7680, cfg:'8S1P',  ichg:100, imax:200, size:'400(435) × 305 × 275', dims:[435,305,275], kg:52 },
+  { id:'BTS-36228C', cat:'mobility', cls:36, v:38.4, ah:230, wh:8832, cfg:'12S1P', ichg:100, imax:200, size:'400(435) × 345 × 275', dims:[435,345,275], kg:59 },
+  { id:'UPS Module',       cat:'ups', type:'module', line:'ups', range:'192 – 380V',   cap:'50 – 300Ah',    comp:'comp.upsM' },
+  { id:'UPS BPU',          cat:'ups', type:'bpu',    line:'ups', out:'100 – 600A' },
+  { id:'Rectifier Module', cat:'ups', type:'module', line:'rec', range:'48 – 115.2V',  cap:'100 – 1,500Ah', comp:'comp.recM' },
+  { id:'Rectifier BPU',    cat:'ups', type:'bpu',    line:'rec', out:'100 – 600A' },
+];
+const BY_ID = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+
+const catLabel = p =>
+  p.cat === 'pack' ? (p.type === 'modular' ? 'MODULAR LFP · 12V' : 'LFP BATTERY · 12V')
+  : p.cat === 'mobility' ? `MOBILITY · ${p.cls}V`
+  : `${p.line === 'ups' ? 'UPS' : 'RECTIFIER'} · ${p.type === 'bpu' ? 'BPU' : 'MODULE'}`;
+const specLine = p =>
+  p.cat !== 'ups' ? `${p.v}V · ${p.ah}Ah` : p.type === 'bpu' ? `${p.out} · CAN/TCP` : `${p.range}`;
+const subtitle = p => {
+  if (p.cat !== 'ups') return `${t(p.type === 'modular' ? 'pd.mod' : 'pd.lfp')} ${p.cls}V ${p.ah}Ah`;
+  return t(p.line === 'ups' ? (p.type === 'bpu' ? 'pd.upsB' : 'pd.upsM') : (p.type === 'bpu' ? 'pd.recB' : 'pd.recM'));
+};
+
+/* =========================================================
+   Isometric renderer — every product image on the page is drawn
+   from its real dimensions (mm) as an isometric SVG.
+   ========================================================= */
+const C30 = 0.8660254, S30 = 0.5;
+const r1 = n => Math.round(n * 10) / 10;
+const pj = (x, y, z = 0) => [r1((x - y) * C30), r1((x + y) * S30 - z)];
+const P = a => a.map(p => p.join(',')).join(' ');
+const NS = 'vector-effect="non-scaling-stroke"';
+const MAT = {
+  graph:  { top:'url(#gTopG)', front:'url(#gFrontG)', side:'url(#gSideG)', hi:'rgba(255,255,255,.28)' },
+  steel:  { top:'url(#gTopS)', front:'url(#gFrontS)', side:'url(#gSideS)', hi:'rgba(190,225,255,.3)' },
+  silver: { top:'url(#gTopL)', front:'url(#gFrontL)', side:'url(#gSideL)', hi:'rgba(255,255,255,.95)' },
+};
+// local-plane transforms: draw flat details on a face in (u, v) coordinates
+const TF = {
+  front: (W, D, H) => { const [x, y] = pj(0, D, H); return `matrix(${C30} ${S30} 0 1 ${x} ${y})`; },
+  side:  (W, D, H) => { const [x, y] = pj(W, D, H); return `matrix(${C30} ${-S30} 0 1 ${x} ${y})`; },
+  top:   (W, D, H) => { const [x, y] = pj(0, 0, H); return `matrix(${C30} ${S30} ${-C30} ${S30} ${x} ${y})`; },
+};
+function faces(W, D, H, m) {
+  const top = [pj(0,0,H), pj(W,0,H), pj(W,D,H), pj(0,D,H)];
+  const fr  = [pj(0,D,H), pj(W,D,H), pj(W,D,0), pj(0,D,0)];
+  const sd  = [pj(W,D,H), pj(W,0,H), pj(W,0,0), pj(W,D,0)];
+  return `<polygon points="${P(fr)}" fill="${m.front}"/><polygon points="${P(sd)}" fill="${m.side}"/><polygon points="${P(top)}" fill="${m.top}"/>`;
+}
+function edges(W, D, H, m) {
+  return `<g fill="none" stroke="${m.hi}" stroke-width="1" stroke-linejoin="round">
+    <polyline ${NS} points="${P([pj(0,D,0), pj(0,D,H), pj(W,D,H), pj(W,0,H)])}"/>
+    <polyline ${NS} stroke-opacity=".55" points="${P([pj(0,D,H), pj(0,0,H), pj(W,0,H)])}"/>
+    <polyline ${NS} stroke-opacity=".5" points="${P([pj(W,D,H), pj(W,D,0)])}"/></g>`;
+}
+const onFace = (tf, body) => `<g transform="${tf}">${body}</g>`;
+function post(x, y, z, r, h, cap) {
+  const [cx, cy] = pj(x, y, z), rx = r * 1.2247, ry = r * 0.7071;
+  return `<ellipse cx="${cx}" cy="${cy}" rx="${r1(rx * 1.55)}" ry="${r1(ry * 1.55)}" fill="#000" opacity=".35"/>
+    <rect x="${r1(cx - rx)}" y="${r1(cy - h)}" width="${r1(2 * rx)}" height="${r1(h)}" fill="${cap[1]}"/>
+    <ellipse cx="${cx}" cy="${cy}" rx="${r1(rx)}" ry="${r1(ry)}" fill="${cap[1]}"/>
+    <ellipse cx="${cx}" cy="${r1(cy - h)}" rx="${r1(rx)}" ry="${r1(ry)}" fill="${cap[0]}"/>
+    <ellipse cx="${cx}" cy="${r1(cy - h)}" rx="${r1(rx * .42)}" ry="${r1(ry * .42)}" fill="#D9DEE5"/>`;
+}
+const glow = fx => fx ? ' filter="url(#fGlow)"' : '';
+
+/* ---- Battery pack (12V / mobility / modular) ---- */
+function oPack(p, fx) {
+  const [a, b, H] = p.dims, W = Math.max(a, b), D = Math.min(a, b);
+  const mob = p.cat === 'mobility', mod = p.type === 'modular';
+  const m = mob ? MAT.steel : MAT.graph, acc = mob ? '#22D3EE' : '#3B82F6';
+  const fs = mod ? Math.min(H * .07, W * .05) : Math.min(H * .085, W * .068);
+  // front face
+  let fr = `<rect y="${r1(H * .9)}" width="${W}" height="${r1(H * .1)}" fill="#000" opacity=".3"/>
+    <rect width="${W}" height="${r1(H * .03)}" fill="#fff" opacity=".07"/>
+    <rect x="${r1(W * .06)}" y="${r1(H * .19)}" width="${r1(W * .88)}" height="${r1(Math.max(3, H * .014))}" rx="1.5" fill="${acc}"${glow(fx)}/>
+    <text x="${r1(W * .06)}" y="${r1(H * .42)}" font-size="${r1(fs)}" font-weight="800" fill="#EEF2F7" letter-spacing="${r1(fs * .04)}">KOREA BTS</text>
+    <text x="${r1(W * .06)}" y="${r1(H * .42 + fs * 1.05)}" font-size="${r1(fs * .5)}" font-weight="500" fill="#8E99AB" letter-spacing="${r1(fs * .03)}">LiFePO4 · ${p.v}V ${p.ah}Ah</text>
+    <text x="${r1(W * .06)}" y="${r1(H * .8)}" font-size="${r1(fs * .6)}" font-weight="700" fill="#C6CEDA">${esc(p.id)}</text>`;
+  if (mod) for (const k of [1, 2]) {
+    const x = W * k / 3;
+    fr += `<rect x="${r1(x - 1.5)}" y="${r1(H * .05)}" width="3" height="${r1(H * .85)}" fill="#000" opacity=".5"/><rect x="${r1(x + 1.5)}" y="${r1(H * .05)}" width="1.5" height="${r1(H * .85)}" fill="#fff" opacity=".07"/>`;
+  }
+  const n = 5, lw = Math.min(W * .03, 13), lh = lw * .5, gp = lw * .45;
+  const lx = W * .94 - n * lw - (n - 1) * gp, ly = H * .8 - lh;
+  fr += `<text x="${r1(lx)}" y="${r1(ly - lh * 1.1)}" font-size="${r1(fs * .36)}" font-weight="600" fill="#7D8798" letter-spacing="${r1(fs * .05)}">SOC</text>`;
+  for (let i = 0; i < n; i++) fr += `<rect x="${r1(lx + i * (lw + gp))}" y="${r1(ly)}" width="${r1(lw)}" height="${r1(lh)}" rx="${r1(lh / 2)}" fill="${i < 4 ? acc : '#3A4352'}"${i < 4 ? glow(fx) : ''}/>`;
+  if (mob) {
+    const cw = Math.min(W * .16, 64), ch = cw * .6, cx = W * .94 - cw, cy = H * .46;
+    fr += `<rect x="${r1(cx)}" y="${r1(cy)}" width="${r1(cw)}" height="${r1(ch)}" rx="${r1(ch * .16)}" fill="#8C96A4"/>
+      <rect x="${r1(cx + cw * .12)}" y="${r1(cy + ch * .26)}" width="${r1(cw * .3)}" height="${r1(ch * .48)}" rx="2" fill="#1C232D"/>
+      <rect x="${r1(cx + cw * .58)}" y="${r1(cy + ch * .26)}" width="${r1(cw * .3)}" height="${r1(ch * .48)}" rx="2" fill="#1C232D"/>`;
+  }
+  // side face
+  let sd = `<rect y="${r1(H * .9)}" width="${D}" height="${r1(H * .1)}" fill="#000" opacity=".28"/>
+    <rect x="${r1(D * .16)}" y="${r1(H * .32)}" width="${r1(D * .68)}" height="${r1(H * .34)}" rx="4" fill="#fff" opacity=".045"/>`;
+  for (let i = 0; i < 4; i++) sd += `<rect x="${r1(D * .22)}" y="${r1(H * (.38 + i * .066))}" width="${r1(D * (.5 - i * .08))}" height="${r1(H * .016)}" fill="#fff" opacity=".12"/>`;
+  if (mob) sd += `<rect x="${r1(D * .3)}" y="${r1(H * .1)}" width="${r1(D * .4)}" height="${r1(H * .07)}" rx="${r1(H * .035)}" fill="#000" opacity=".45"/>`;
+  // top face
+  let tp = `<rect x="${r1(W * .025)}" y="${r1(D * .05)}" width="${r1(W * .95)}" height="${r1(D * .9)}" rx="${r1(Math.min(W, D) * .04)}" fill="#fff" fill-opacity=".035" stroke="#fff" stroke-opacity=".07" ${NS}/>`;
+  if (mod) for (const k of [1, 2]) tp += `<rect x="${r1(W * k / 3 - 1.5)}" y="${r1(D * .05)}" width="3" height="${r1(D * .9)}" fill="#000" opacity=".35"/>`;
+  if (mob) {
+    for (const x0 of [.14, .66]) tp += `<rect x="${r1(W * x0)}" y="${r1(D * .41)}" width="${r1(W * .2)}" height="${r1(D * .18)}" rx="${r1(D * .09)}" fill="#0B0F14" opacity=".6"/><rect x="${r1(W * x0 + W * .025)}" y="${r1(D * .46)}" width="${r1(W * .15)}" height="${r1(D * .08)}" rx="${r1(D * .04)}" fill="#A7B2C1" opacity=".55"/>`;
+  } else {
+    tp += `<rect x="${r1(W * .4)}" y="${r1(D * .34)}" width="${r1(W * .2)}" height="${r1(D * .32)}" rx="${r1(D * .1)}" fill="#000" opacity=".35"/>`;
+    tp += `<text x="${r1(W * .17)}" y="${r1(D * .56)}" font-size="${r1(fs * .9)}" font-weight="700" fill="#F87171" opacity=".9">+</text><text x="${r1(W * .79)}" y="${r1(D * .56)}" font-size="${r1(fs * .9)}" font-weight="700" fill="#fff" opacity=".55">−</text>`;
+  }
+  let posts = '';
+  if (!mob) {
+    const r = Math.max(9, Math.min(15, Math.min(W, D) * .055)), h = r * 1.3;
+    posts = post(W * .1, D * .5, H, r, h, ['#F0525A', '#A61B22']) + post(W * .9, D * .5, H, r, h, ['#434A55', '#1A1F26']);
+  }
+  const body = faces(W, D, H, m)
+    + onFace(TF.front(W, D, H), fr) + onFace(TF.side(W, D, H), sd) + onFace(TF.top(W, D, H), tp)
+    + edges(W, D, H, m) + posts;
+  return { W, D, H, body, ext: { t: mob ? 0 : 24 } };
+}
+
+/* ---- 19" rack front panel (module / BPU), drawn flat in local coords ---- */
+function rackFront(w, h, kind, acc, fx) {
+  const dark = kind === 'bpu';
+  let s = `<rect width="${r1(w)}" height="${r1(h)}" fill="url(#${dark ? 'gPanelD' : 'gPanelL'})"/>
+    <rect width="${r1(w)}" height="2.5" fill="#fff" opacity="${dark ? .08 : .9}"/><rect y="${r1(h - 3)}" width="${r1(w)}" height="3" fill="#000" opacity="${dark ? .35 : .1}"/>`;
+  for (const x of [8, w - 18]) s += `<rect x="${r1(x)}" y="${r1(h * .14)}" width="10" height="${r1(h * .72)}" rx="5" fill="${dark ? '#36404E' : '#C5CCD6'}"/><rect x="${r1(x + 2.5)}" y="${r1(h * .19)}" width="5" height="${r1(h * .62)}" rx="2.5" fill="${dark ? '#1A2029' : '#EEF1F5'}"/>`;
+  if (!dark) {
+    const rows = Math.max(3, Math.floor(h * .6 / 11)), x1 = w * .56;
+    for (let r = 0; r < rows; r++) for (let x = 32; x + 10 < x1; x += 15)
+      s += `<rect x="${r1(x)}" y="${r1(h * .2 + r * (h * .6 / rows) + 1)}" width="10" height="3.6" rx="1.8" fill="#2B3442" opacity=".5"/>`;
+    const tx = w * .6 + 14, f = Math.max(9, h * .1);
+    s += `<rect x="${r1(w * .6)}" y="${r1(h * .2)}" width="3" height="${r1(h * .6)}" rx="1.5" fill="${acc}"${glow(fx)}/>
+      <text x="${r1(tx)}" y="${r1(h * .4)}" font-size="${r1(f)}" font-weight="800" fill="#111827" letter-spacing="${r1(f * .04)}">KOREA BTS</text>
+      <text x="${r1(tx)}" y="${r1(h * .4 + f * 1.15)}" font-size="${r1(f * .52)}" font-weight="600" fill="#6B7280" letter-spacing="${r1(f * .08)}">LFP BATTERY MODULE</text>`;
+    ['#22C55E', acc, '#CBD5E1'].forEach((c, i) => { s += `<circle cx="${r1(tx + 3 + i * f * .95)}" cy="${r1(h * .76)}" r="${r1(f * .22)}" fill="${c}"${i < 2 ? glow(fx) : ''}/>`; });
+    [['#E5484D', .87], ['#1F2329', .94]].forEach(([c, k]) => { s += `<circle cx="${r1(w * k)}" cy="${r1(h * .5)}" r="${r1(h * .085)}" fill="#D3D8DF" stroke="#9AA3AF" stroke-width="1" ${NS}/><circle cx="${r1(w * k)}" cy="${r1(h * .5)}" r="${r1(h * .05)}" fill="${c}"/>`; });
+  } else {
+    const lw = w * .3, lh = h * .64, lx = 30, ly = h * .18;
+    s += `<rect x="${lx}" y="${r1(ly)}" width="${r1(lw)}" height="${r1(lh)}" rx="4" fill="#040810" stroke="#2A3444" stroke-width="1" ${NS}/>
+      <text x="${r1(lx + 8)}" y="${r1(ly + lh * .26)}" font-size="${r1(h * .075)}" font-weight="600" fill="#5B6B80" letter-spacing="1">SOC</text>
+      <text x="${r1(lx + 8)}" y="${r1(ly + lh * .66)}" font-size="${r1(h * .25)}" font-weight="700" fill="#38BDF8"${fx ? ' filter="url(#fGlow2)"' : ''}>98%</text>
+      <text x="${r1(lx + lw * .56)}" y="${r1(ly + lh * .4)}" font-size="${r1(h * .07)}" font-weight="600" fill="#7DD3FC">52.8V</text>
+      <text x="${r1(lx + lw * .56)}" y="${r1(ly + lh * .6)}" font-size="${r1(h * .07)}" font-weight="600" fill="#7DD3FC">24.6A</text>`;
+    for (let i = 0; i < 6; i++) s += `<rect x="${r1(lx + 8 + i * (lw - 16) / 6)}" y="${r1(ly + lh * .8)}" width="${r1((lw - 16) / 6 - 3)}" height="${r1(lh * .08)}" rx="1" fill="${i < 5 ? '#0EA5E9' : '#1E293B'}"/>`;
+    s += `<circle cx="${r1(w * .47)}" cy="${r1(h * .5)}" r="${r1(h * .3)}" fill="#EAB308"/><circle cx="${r1(w * .47)}" cy="${r1(h * .5)}" r="${r1(h * .21)}" fill="url(#gRed)"/>
+      <circle cx="${r1(w * .6)}" cy="${r1(h * .5)}" r="${r1(h * .15)}" fill="#2A313C" stroke="#4B5563" stroke-width="1" ${NS}/><rect x="${r1(w * .6 - 1.5)}" y="${r1(h * .37)}" width="3" height="${r1(h * .12)}" fill="#E5E7EB"/>`;
+    for (let i = 0; i < 3; i++) s += `<rect x="${r1(w * .68 + i * 20)}" y="${r1(h * .3)}" width="15" height="12" rx="1.5" fill="#0A0E14" stroke="#3B4554" stroke-width="1" ${NS}/>`;
+    s += `<text x="${r1(w * .68)}" y="${r1(h * .78)}" font-size="${r1(h * .14)}" font-weight="800" fill="#E5E7EB" letter-spacing="1">BPU</text>`;
+    ['#22C55E', acc, '#22C55E', '#475569'].forEach((c, i) => { s += `<circle cx="${r1(w * .68 + 3 + i * 9)}" cy="${r1(h * .2)}" r="2.6" fill="${c}"${i < 3 ? glow(fx) : ''}/>`; });
+    [['#E5484D', .33], ['#1F2329', .67]].forEach(([c, k]) => { s += `<circle cx="${r1(w * .91)}" cy="${r1(h * k)}" r="${r1(h * .1)}" fill="#C9CFD7"/><circle cx="${r1(w * .91)}" cy="${r1(h * k)}" r="${r1(h * .058)}" fill="${c}"/>`; });
+  }
+  return s;
+}
+
+/* ---- Rack unit (UPS / Rectifier module or BPU) ---- */
+function oRack(p, fx) {
+  const bpu = p.type === 'bpu', rec = p.line === 'rec';
+  const W = 440, D = 430, H = bpu ? 133 : (rec ? 133 : 177), acc = rec ? '#0EA5E9' : '#2F6BFF';
+  const ear = `<rect x="-18" width="18" height="${H}" fill="${bpu ? '#2A323E' : '#DDE2E9'}"/><rect x="${W}" width="18" height="${H}" fill="${bpu ? '#2A323E' : '#DDE2E9'}"/>`
+    + [[-9, .22], [-9, .78], [W + 9, .22], [W + 9, .78]].map(([x, k]) => `<circle cx="${x}" cy="${r1(H * k)}" r="3.4" fill="${bpu ? '#0E1217' : '#9AA4B1'}"/>`).join('');
+  let sd = '';
+  for (let x = D * .12; x < D * .88; x += 18) for (const y of [.34, .56]) sd += `<rect x="${r1(x)}" y="${r1(H * y)}" width="11" height="${r1(H * .1)}" rx="2" fill="#2B3442" opacity=".35"/>`;
+  let tp = `<rect x="0" y="${r1(D * .02)}" width="${W}" height="2" fill="#000" opacity=".08"/>`;
+  for (let u = W * .52; u < W * .92; u += 16) for (let v = D * .14; v < D * .6; v += 13) tp += `<rect x="${r1(u)}" y="${r1(v)}" width="10" height="4" rx="2" fill="#2B3442" opacity=".22"/>`;
+  tp += `<text x="${r1(W * .06)}" y="${r1(D * .2)}" font-size="16" font-weight="800" fill="#475569" opacity=".55" letter-spacing="1">${esc(p.id.toUpperCase())}</text>`;
+  const body = faces(W, D, H, MAT.silver)
+    + onFace(TF.side(W, D, H), sd) + onFace(TF.top(W, D, H), tp)
+    + onFace(TF.front(W, D, H), ear + rackFront(W, H, bpu ? 'bpu' : 'mod', acc, fx))
+    + edges(W, D, H, MAT.silver);
+  return { W, D, H, body, ext: { l: 18 * C30 } };
+}
+
+/* ---- ESS cabinet (scene-only) ---- */
+function oCabinet(fx) {
+  const W = 600, D = 640, H = 1500, acc = '#2F80FF', m = MAT.graph;
+  let fr = `<rect x="${W * .05}" y="${H * .025}" width="${W * .9}" height="${H * .925}" rx="6" fill="#0A0E14"/>
+    <rect x="${W * .018}" y="${H * .05}" width="7" height="${H * .88}" rx="3.5" fill="${acc}"${glow(fx)}/>
+    <rect y="${H * .955}" width="${W}" height="${H * .045}" fill="#06080C"/>`;
+  let y = H * .045, i = 0;
+  while (y + 133 < H * .94) { fr += `<g transform="translate(${W * .09} ${r1(y)})">${rackFront(W * .82, 133, i === 0 ? 'bpu' : 'mod', acc, fx)}</g>`; y += 141; i++; }
+  let sd = `<rect y="${H * .955}" width="${D}" height="${H * .045}" fill="#000" opacity=".4"/>
+    <text x="${D * .1}" y="${H * .085}" font-size="34" font-weight="800" fill="#E8EDF5" letter-spacing="2">KOREA BTS</text>
+    <text x="${D * .1}" y="${H * .085 + 30}" font-size="15" font-weight="600" fill="#7D8798" letter-spacing="3">LFP ENERGY STORAGE</text>`;
+  for (let k = 0; k < 3; k++) sd += `<rect x="${r1(D * (.18 + k * .24))}" y="${H * .3}" width="${D * .12}" height="${H * .5}" rx="6" fill="#000" opacity=".22"/>`;
+  let tp = `<rect x="${W * .04}" y="${D * .05}" width="${W * .92}" height="${D * .9}" rx="12" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".08" ${NS}/>`;
+  for (const [u, v] of [[.3, .5], [.7, .5]]) tp += `<circle cx="${W * u}" cy="${D * v}" r="${W * .14}" fill="#000" opacity=".35"/><circle cx="${W * u}" cy="${D * v}" r="${W * .1}" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1" ${NS}/><circle cx="${W * u}" cy="${D * v}" r="${W * .05}" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1" ${NS}/>`;
+  const body = faces(W, D, H, m) + onFace(TF.front(W, D, H), fr) + onFace(TF.side(W, D, H), sd) + onFace(TF.top(W, D, H), tp) + edges(W, D, H, m);
+  return { W, D, H, body, ext: {} };
+}
+
+const objFor = (p, fx) => p.cat === 'ups' ? oRack(p, fx) : oPack(p, fx);
+
+/* ---- Scene: place objects on a shared floor, auto-fit the viewBox ---- */
+function scene(list, opt = {}) {
+  const { dark = false, grid = false, flows = null, pad = .06 } = opt;
+  const items = list.map(it => {
+    const [x, y, z = 0] = it.at || [0, 0, 0], o = it.o, [sx, sy] = pj(x, y, z);
+    return { ...it, x, y, z, sx, sy, k: x + y + (o.W + o.D) / 2 + z * .01 };
+  }).sort((a, b) => a.k - b.k);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const it of items) {
+    const { W, D, H, ext = {} } = it.o;
+    x0 = Math.min(x0, it.sx - D * C30 - (ext.l || 0)); x1 = Math.max(x1, it.sx + W * C30 + (ext.r || 0));
+    y0 = Math.min(y0, it.sy - H - (ext.t || 0));      y1 = Math.max(y1, it.sy + (W + D) * S30 * 1.08);
+  }
+  const p = Math.max(x1 - x0, y1 - y0) * pad;
+  x0 -= p; y0 -= p; x1 += p; y1 += p;
+  const vw = x1 - x0, vh = y1 - y0;
+  let floor = '', shadows = '', bodies = '';
+  if (grid) {
+    const g = 200, fx0 = Math.min(...items.map(i => i.x)) - 1400, fx1 = Math.max(...items.map(i => i.x + i.o.W)) + 1400;
+    const fy0 = Math.min(...items.map(i => i.y)) - 1400, fy1 = Math.max(...items.map(i => i.y + i.o.D)) + 1400;
+    let d = '';
+    for (let x = Math.floor(fx0 / g) * g; x <= fx1; x += g) { const a = pj(x, fy0), b = pj(x, fy1); d += `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`; }
+    for (let y = Math.floor(fy0 / g) * g; y <= fy1; y += g) { const a = pj(fx0, y), b = pj(fx1, y); d += `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`; }
+    floor = `<g mask="url(#mFade)"><path d="${d}" fill="none" stroke="${dark ? 'rgba(90,150,255,.22)' : 'rgba(15,23,42,.08)'}" stroke-width="1" ${NS}/></g>`;
+  }
+  for (const it of items) {
+    const { W, D } = it.o, [cx, cy] = pj(W / 2, D / 2, 0), rx = (W + D) * C30 * .64, ry = (W + D) * S30 * .64;
+    if (!it.z) shadows += `<g transform="translate(${it.sx} ${it.sy})">${dark ? `<ellipse cx="${cx}" cy="${r1(cy + ry * .1)}" rx="${r1(rx * 1.25)}" ry="${r1(ry * 1.25)}" fill="url(#gGlow)"/>` : ''}<ellipse cx="${r1(cx + (W + D) * .03)}" cy="${r1(cy + ry * .08)}" rx="${r1(rx)}" ry="${r1(ry)}" fill="url(#gShadow)"/></g>`;
+    bodies += `<g transform="translate(${it.sx} ${it.sy})">${it.o.body}</g>`;
+  }
+  let flowSvg = '';
+  if (flows) {
+    const c = it => [it.x + it.o.W / 2, it.y + it.o.D / 2];
+    const hub = items.find(i => i.hub);
+    if (hub) for (const it of items) {
+      if (it === hub || it.z) continue;
+      const [ax, ay] = c(hub), [bx, by] = c(it), pts = P([pj(ax, ay), pj(bx, ay), pj(bx, by)]);
+      flowSvg += `<polyline points="${pts}" fill="none" stroke="rgba(56,189,248,.22)" stroke-width="1" ${NS}/><polyline class="flow" points="${pts}" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="40 160" stroke-linecap="round" ${NS}/>`;
+    }
+  }
+  const svg = `<svg viewBox="${r1(x0)} ${r1(y0)} ${r1(vw)} ${r1(vh)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${floor}${shadows}${flowSvg}${bodies}</svg>`;
+  const pct = (x, y, z) => { const [a, b] = pj(x, y, z); return [r1((a - x0) / vw * 100), r1((b - y0) / vh * 100)]; };
+  const huds = items.filter(i => i.hud).map(i => ({ ...i.hud, pos: pct(i.x + i.o.W / 2, i.y + i.o.D / 2, i.z + i.o.H + (i.o.ext.t || 0)) }));
+  return { svg, ratio: r1(vw / vh * 1000) / 1000, huds };
+}
+// place an object so its footprint centre lands at screen-x `sx` and depth `dep`
+const at = (o, sx, dep, z = 0) => { const cx = (dep + sx / C30) / 2, cy = (dep - sx / C30) / 2; return [cx - o.W / 2, cy - o.D / 2, z]; };
+
+function mount(el, sc, light) {
+  el.style.setProperty('--r', sc.ratio);
+  el.innerHTML = sc.svg + sc.huds.map((h, i) =>
+    `<div class="hud${light ? ' l' : ''}" style="left:${h.pos[0]}%;top:${h.pos[1]}%;--d:${(i * .7).toFixed(1)}s"><b>${esc(h.k)}</b><span>${esc(h.v)}</span></div>`).join('');
+}
+const svgCache = {};
+const productSVG = p => (svgCache[p.id] ??= scene([{ o: objFor(p, false) }], { pad: .07 }));
+
+/* =========================================================
+   Scenes
+   ========================================================= */
+function buildScenes() {
+  // Hero — exhibition lineup on a dark iso floor
+  const cab = oCabinet(true), b1290 = oPack(BY_ID['BTS-1290'], true), b1260b = oPack(BY_ID['BTS-1260B'], true),
+        upsM = oRack(BY_ID['UPS Module'], true), upsB = oRack(BY_ID['UPS BPU'], true), m36 = oPack(BY_ID['BTS-36228C'], true);
+  const rackAt = at(upsM, 820, 1060);
+  mount($('#heroStage'), scene([
+    { o: cab, at: at(cab, 0, 640), hub: true, hud: { k: 'ESS · UPS', v: '192–380V' } },
+    { o: b1260b, at: at(b1260b, -1420, 860) },
+    { o: b1290, at: at(b1290, -720, 1400), hud: { k: 'BTS-1290', v: '11,520Wh' } },
+    { o: upsM, at: rackAt },
+    { o: upsB, at: [rackAt[0], rackAt[1], upsM.H], hud: { k: 'UPS BPU', v: '100–600A' } },
+    { o: m36, at: at(m36, 300, 1720), hud: { k: 'BTS-36228C', v: '38.4V · 230Ah' } },
+  ], { dark: true, grid: true, flows: true, pad: .05 }), false);
+
+  // Showcase 1 — ESS / UPS
+  const cab2 = oCabinet(true), uM = oRack(BY_ID['UPS Module'], true), uB = oRack(BY_ID['UPS BPU'], true),
+        rB = oRack(BY_ID['Rectifier BPU'], true), rM = oRack(BY_ID['Rectifier Module'], true);
+  const s1 = at(uM, 560, 1120), s2 = at(rM, -560, 1240);
+  mount($('#sc1Stage'), scene([
+    { o: cab2, at: at(cab2, -60, 620), hud: { k: 'MODULAR ESS', v: '19" RACK · 3U/4U' } },
+    { o: uM, at: s1 }, { o: uB, at: [s1[0], s1[1], uM.H], hud: { k: 'UPS MODULE', v: '192–380V' } },
+    { o: rM, at: s2 }, { o: rB, at: [s2[0], s2[1], rM.H], hud: { k: 'RECTIFIER', v: '48–115.2V' } },
+  ], { grid: true, pad: .05 }), true);
+
+  // Showcase 2 — mobility packs
+  const a = oPack(BY_ID['BTS-36228C'], true), b = oPack(BY_ID['BTS-2430B'], true), c = oPack(BY_ID['BTS-2410C'], true), d = oPack(BY_ID['BTS-24228C'], true);
+  mount($('#sc2Stage'), scene([
+    { o: a, at: at(a, 0, 620), hud: { k: 'BTS-36228C', v: '38.4V · 230Ah' } },
+    { o: d, at: at(d, -700, 700) },
+    { o: b, at: at(b, -470, 1260), hud: { k: 'BTS-2430B', v: '25.6V · 300Ah' } },
+    { o: c, at: at(c, 560, 1180), hud: { k: 'BTS-2410C', v: '25.6V · 105Ah' } },
+  ], { grid: true, pad: .07 }), true);
+
+  // Solution card 2: rack line-art rows
+  let rows = '';
+  for (const x0 of [72, 194]) for (let i = 0; i < 8; i++) {
+    const y = 58 + i * 24;
+    rows += i === 0
+      ? `<rect class="la" x="${x0 + 10}" y="${y}" width="88" height="18" rx="2"/><rect x="${x0 + 16}" y="${y + 4}" width="30" height="10" rx="1.5" fill="rgba(56,189,248,.35)"/><circle cx="${x0 + 86}" cy="${y + 9}" r="2.4" fill="#22C55E"/>`
+      : `<rect class="la-cell" style="--d:${((7 - i) * .22).toFixed(2)}s" x="${x0 + 10}" y="${y}" width="88" height="18" rx="2"/><path class="la la-dim" d="M${x0 + 18} ${y + 6}h28M${x0 + 18} ${y + 12}h28"/><circle cx="${x0 + 86}" cy="${y + 9}" r="2.2" fill="#5AA9FF"/>`;
+  }
+  $('#laRackA').innerHTML = rows;
+}
+
+/* =========================================================
+   Marquee & catalog
+   ========================================================= */
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const photo = (p, cls = '') => `<img class="photo${cls}" src="${esc(p.img)}" alt="${esc(p.id)}" loading="lazy" decoding="async">`;
+function card(p, hidden) {
+  const sc = p.img ? null : productSVG(p);
+  return `<button type="button" class="pcard" data-product="${esc(p.id)}"${hidden ? ' aria-hidden="true" tabindex="-1"' : ''} aria-label="${esc(p.id)} — ${esc(t('pd.view'))}">
+    <div class="pcard-img">${p.img ? photo(p) : `<div class="stage" style="--r:${sc.ratio}">${sc.svg}</div>`}</div>
+    <div class="pcard-meta"><span class="pcard-cat">${catLabel(p)}</span><span class="pcard-name">${esc(p.id)}</span>
+      <span class="pcard-row"><span class="pcard-spec">${esc(specLine(p))}</span><span class="pcard-go">${ARROW}</span></span></div></button>`;
+}
+function buildMarquee() {
+  const one = PRODUCTS.map(p => card(p, false)).join(''), two = PRODUCTS.map(p => card(p, true)).join('');
+  $('#track').innerHTML = one + two;
+}
+let catFilter = 'all';
+function renderCatalog() {
+  $$('#catTabs .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.filter === catFilter)));
+  $('#catGrid').innerHTML = PRODUCTS.filter(p => catFilter === 'all' || p.cat === catFilter).map(p => card(p, false)).join('');
+}
+
+/* =========================================================
+   Dialogs
+   ========================================================= */
+const dlg = { product: $('#dlgProduct'), catalog: $('#dlgCatalog'), inquiry: $('#dlgInquiry') };
+const syncLock = () => document.documentElement.classList.toggle('modal-open', !!$('dialog[open]'));
+function open(d) { if (!d.open) d.showModal(); syncLock(); d.scrollTop = 0; }
+Object.values(dlg).forEach(d => {
+  d.addEventListener('close', syncLock);
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+});
+
+let curProduct = null;
+function renderProduct() {
+  const p = BY_ID[curProduct]; if (!p) return;
+  const st = $('#pdStage');
+  if (p.img) { st.style.setProperty('--r', 1); st.innerHTML = photo(p, ' fit'); }
+  else { const sc = scene([{ o: objFor(p, true) }], { pad: .06, grid: true }); st.style.setProperty('--r', sc.ratio); st.innerHTML = sc.svg; }
+  $('#pdTag').innerHTML = `<i></i>${esc(catLabel(p))}`;
+  $('#pdCat').textContent = p.cat === 'ups' ? (p.line === 'ups' ? 'UPS SYSTEM' : 'RECTIFIER SYSTEM') : (p.cat === 'mobility' ? 'MOBILITY BATTERY' : 'LFP BATTERY PACK');
+  $('#pdName').textContent = p.id;
+  $('#pdSub').textContent = subtitle(p);
+  let hl, rows, featT, feats;
+  if (p.cat !== 'ups') {
+    const cells = parseInt(p.cfg, 10);
+    hl = [[`${fmt(p.wh)}Wh`, t('pd.cap')], [`${p.imax}A`, t('pd.cont')], [`${p.kg}kg`, t('pd.weight')]];
+    rows = [
+      [t('sp.cfg'), p.cfg.replace('S', 'S ')], [t('sp.nom'), `${p.v}V (3.2V/Cell)`], [t('sp.capacity'), `${p.ah}Ah · ${fmt(p.wh)}Wh`],
+      [t('sp.chgV'), `${r1(cells * 3.65)}V (3.65V/Cell)`], [t('sp.chgI'), `${p.ichg}A`], [t('sp.maxI'), `${p.imax}A (BMS)`],
+      [t('sp.temp'), t('sp.tempV')], [t('sp.size'), `${p.size} mm`], [t('sp.wt'), `${p.kg} kg`],
+      [t('sp.app'), t(p.cat === 'mobility' ? 'app.mob' : 'app.camp')], [t('sp.as'), t('sp.asV')],
+    ];
+    featT = t('pd.bms'); feats = tl('bms.list');
+  } else if (p.type === 'module') {
+    hl = [[p.range.replace(/ /g, ''), t('pd.volt')], [p.cap.replace(/ /g, ''), t('pd.capR')], ['3U · 4U', t('pd.form')]];
+    rows = [
+      [t('sp.volt'), p.range], [t('sp.capR'), p.cap], [t('sp.cell'), '3.2V 50Ah / 3.2V 100Ah'], [t('sp.comp'), t(p.comp)],
+      [t('sp.form'), '19" Rack 3U · 4U'], [t('sp.cert'), 'KS C IEC 62619 & 62620'], [t('sp.app'), t(p.line === 'ups' ? 'app.ups' : 'app.rec')], [t('sp.as'), t('sp.asV')],
+    ];
+    featT = t('pd.features'); feats = tl('feat.mod');
+  } else {
+    hl = [[p.out.replace(/ /g, ''), t('pd.out')], ['TCP/IP', t('pd.comm')], ['3U · 4U', t('pd.form')]];
+    rows = [
+      [t('sp.out'), p.out], [t('sp.comp'), t('comp.bpu')], [t('sp.form'), '19" Rack 3U · 4U'], [t('sp.comm'), 'CAN · RS232 · TCP/IP'],
+      [t('sp.app'), t(p.line === 'ups' ? 'app.ups' : 'app.rec')],
+    ];
+    featT = t('pd.features'); feats = tl('feat.bpu');
+  }
+  $('#pdHl').innerHTML = hl.map(([v, l]) => `<div class="hl"><b title="${esc(v)}">${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  $('#pdSpec').innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  $('#pdFeatT').textContent = featT;
+  $('#pdFeat').innerHTML = feats.map(f => `<span class="tag">${esc(f)}</span>`).join('');
+}
+function openProduct(id) { curProduct = id; renderProduct(); open(dlg.product); }
+function openCatalog(filter = 'all') { catFilter = filter; renderCatalog(); open(dlg.catalog); }
+
+/* ---- Inquiry form ---- */
+const form = $('#iqForm');
+function buildInterest() {
+  const sel = $('#iqInterest'), keep = sel.value;
+  const grp = (label, opts) => `<optgroup label="${esc(label)}">${opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</optgroup>`;
+  const prod = cat => PRODUCTS.filter(p => p.cat === cat).map(p => [p.id, p.id]);
+  sel.innerHTML = `<option value="">${esc(t('iq.interestPh'))}</option>`
+    + grp(t('iq.grpS'), ['sol-mobility', 'sol-ess', 'sol-cold', 'sol-custom'].map(k => [k, t('iq.' + k)]))
+    + grp(t('iq.grpP'), prod('pack')) + grp(t('iq.grpM'), prod('mobility')) + grp(t('iq.grpU'), prod('ups'));
+  sel.value = keep;
+}
+function resetInquiry() {
+  form.reset();
+  $$('.f.err', form).forEach(f => f.classList.remove('err'));
+  $('#iqFormWrap').hidden = false; $('#iqDone').hidden = true;
+}
+function openInquiry(type = 'quote', interest = '') {
+  if (!$('#iqDone').hidden) resetInquiry();
+  const r = form.querySelector(`input[name="type"][value="${type}"]`); if (r) r.checked = true;
+  if (interest) $('#iqInterest').value = interest;
+  Object.values(dlg).forEach(d => d !== dlg.inquiry && d.open && d.close());
+  open(dlg.inquiry);
+  setTimeout(() => $('#iqCompany').focus({ preventScroll: true }), 60);
+}
+const RX = { email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, phone: /^[0-9+()\-\s.]{8,20}$/ };
+function validate() {
+  let first = null;
+  const check = (el, ok) => { el.closest('.f').classList.toggle('err', !ok); if (!ok && !first) first = el; };
+  check($('#iqCompany'), $('#iqCompany').value.trim() !== '');
+  check($('#iqName'), $('#iqName').value.trim() !== '');
+  check($('#iqPhone'), RX.phone.test($('#iqPhone').value.trim()));
+  check($('#iqEmail'), RX.email.test($('#iqEmail').value.trim()));
+  check($('#iqMsg'), $('#iqMsg').value.trim() !== '');
+  check($('#iqAgree'), $('#iqAgree').checked);
+  if (first) first.focus();
+  return !first;
+}
+form.addEventListener('input', e => { const f = e.target.closest('.f'); if (f && f.classList.contains('err')) f.classList.remove('err'); });
+function done(kind) {
+  $('#iqDoneT').textContent = t(kind === 'mail' ? 'iq.doneT' : kind === 'sent' ? 'iq.sentT' : 'iq.failT');
+  $('#iqDoneD').textContent = t(kind === 'mail' ? 'iq.doneD' : kind === 'sent' ? 'iq.sentD' : 'iq.failD');
+  $('#iqReopen').hidden = kind !== 'mail';
+  $('#iqFormWrap').hidden = true; $('#iqDone').hidden = false; dlg.inquiry.scrollTop = 0;
+}
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validate()) return;
+  const fd = new FormData(form);
+  if (fd.get('website')) return; // bot
+  const label = (sel, v) => { const o = sel.querySelector(`option[value="${CSS.escape(v)}"]`); return v && o ? o.textContent : '-'; };
+  const typeKey = { quote:'iq.t1', oem:'iq.t2', tech:'iq.t3', catalog:'iq.t4', partner:'iq.t5' }[fd.get('type')];
+  const data = {
+    type: t(typeKey), interest: label($('#iqInterest'), fd.get('interest')), company: fd.get('company').trim(), name: fd.get('name').trim(),
+    phone: fd.get('phone').trim(), email: fd.get('email').trim(), qty: label($('#iqQty'), fd.get('qty')), message: fd.get('message').trim(), lang,
+  };
+  if (CONFIG.endpoint) {
+    const btn = $('#iqSubmit'), lbl = btn.querySelector('span'); btn.disabled = true; lbl.textContent = t('iq.sending');
+    try {
+      const res = await fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      done(res.ok ? 'sent' : 'fail');
+    } catch { done('fail'); }
+    finally { btn.disabled = false; lbl.textContent = t('iq.submit'); }
+    return;
+  }
+  const body = [
+    `${t('iq.type')}: ${data.type}`, `${t('iq.interest')}: ${data.interest}`, `${t('iq.company')}: ${data.company}`, `${t('iq.name')}: ${data.name}`,
+    `${t('iq.phone')}: ${data.phone}`, `${t('iq.email')}: ${data.email}`, `${t('iq.qty')}: ${data.qty}`, '', `[${t('iq.msg')}]`, data.message,
+  ].join('\r\n');
+  const href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`[KOREA BTS] ${t('iq.subject')} · ${data.type} · ${data.company}`)}&body=${encodeURIComponent(body)}`;
+  $('#iqReopen').href = href;
+  form.dataset.mailto = href;
+  done('mail');
+  try { window.location.href = href; } catch {}
+});
+$('#iqNew').addEventListener('click', () => { resetInquiry(); $('#iqCompany').focus(); });
+$('#pdQuote').addEventListener('click', () => openInquiry('quote', curProduct));
+$('#pdCatalog').addEventListener('click', () => openInquiry('catalog', curProduct));
+$('#catTabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { catFilter = b.dataset.filter; renderCatalog(); } });
+
+/* =========================================================
+   Global actions (delegated)
+   ========================================================= */
+document.addEventListener('click', e => {
+  const pc = e.target.closest('[data-product]');
+  if (pc) { openProduct(pc.dataset.product); return; }
+  const a = e.target.closest('[data-act]');
+  if (a) {
+    e.preventDefault();
+    const [act, x = '', y = ''] = a.dataset.act.split(':');
+    closeMenu();
+    if (act === 'catalog') openCatalog(x || 'all');
+    if (act === 'inquiry') openInquiry(x || 'quote', y);
+    return;
+  }
+  const lb = e.target.closest('[data-lang]');
+  if (lb) { setLang(lb.dataset.lang); return; }
+  if (e.target.closest('.mnav a[href^="#"]')) closeMenu();
+});
+
+/* ---- Language ---- */
+function setLang(l, save = true) {
+  if (!I18N[l]) l = 'ko';
+  lang = l;
+  const root = document.documentElement; root.lang = LANGS[l];
+  $$('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  $$('[data-i18n-list]').forEach(el => { el.innerHTML = tl(el.dataset.i18nList).map(s => `<span class="tag">${esc(s)}</span>`).join(''); });
+  $$('.apps .tag').forEach(s => s.classList.remove('tag'));
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  document.title = t('meta.title');
+  $('meta[name="description"]').setAttribute('content', t('meta.desc'));
+  $$('.pcard').forEach(c => c.hasAttribute('aria-hidden') || c.setAttribute('aria-label', `${c.dataset.product} — ${t('pd.view')}`));
+  buildInterest();
+  if (dlg.product.open) renderProduct();
+  if (l === 'zh' && !$('#notoSC')) {
+    const lk = document.createElement('link'); lk.id = 'notoSC'; lk.rel = 'stylesheet';
+    lk.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap';
+    document.head.appendChild(lk);
+  }
+  if (save) try { localStorage.setItem('kbts-lang', l); } catch {}
+}
+
+/* ---- Header: solid on scroll, mobile menu, scroll-spy ---- */
+const hdr = $('#hdr'), burger = $('#burger'), mnav = $('#mnav');
+const onScroll = () => hdr.classList.toggle('solid', window.scrollY > 8 || mnav.classList.contains('open'));
+window.addEventListener('scroll', onScroll, { passive: true });
+function closeMenu() { mnav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); onScroll(); }
+burger.addEventListener('click', () => {
+  const o = !mnav.classList.contains('open');
+  mnav.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); onScroll();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && mnav.classList.contains('open')) closeMenu(); });
+
+const navLinks = $$('.gnb [data-nav]');
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.dataset.nav === en.target.dataset.spy));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+$$('[data-spy]').forEach(s => spy.observe(s));
+
+/* ---- Reveal on scroll ---- */
+const rv = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+$$('.reveal').forEach(el => rv.observe(el));
+
+/* =========================================================
+   Init
+   ========================================================= */
+buildScenes();
+buildMarquee();
+const q = new URLSearchParams(location.search).get('lang');
+let saved = null; try { saved = localStorage.getItem('kbts-lang'); } catch {}
+setLang(q && I18N[q] ? q : (saved && I18N[saved] ? saved : 'ko'), !!q);
+onScroll();
+})();
+</script>
+</body>
+</html>
